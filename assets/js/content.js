@@ -18,8 +18,8 @@ window.SITE={
  cv:[
   ['University of Oxford','MSc Statistical Science, St Peter’s College · 2026–2027'],
   ['Erasmus University Rotterdam','BSc Econometrics and Operations Research, 8.19/10 · Honours student (HonEURs) · 2021–2026'],
-  ['World Championship of Econometrics','Participant · 2026'],
-  ['Research assistant, Erasmus University','Machine learning for U.S. equity returns with Dr Onno Kleen · 2025–2026'],
+  ['World Championship of Econometrics','Selected to represent Team Erasmus University Rotterdam · 2026'],
+  ['Research assistant, Machine Learning and Econometrics','Erasmus University · U.S. equity returns with Dr Onno Kleen · 2025–2026'],
   ['Teaching assistant, Machine Learning in Econometrics','Graduate lectures and notebooks on conformal prediction · 2025'],
   ['Quantitative research intern, MyArtBroker','Online learning to calibrate art price intervals · 2024–2025'],
   ['Quantitative research intern, Velador Associates','U.S. Treasury signals and portfolio optimisation · 2024']
