@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Vonk</title>
+<meta name="claude:search" content="Personal research homepage of a statistics researcher working on reliable AI. An Oxford-blue hero with a field of text characters that light up around the cursor, a featured result with large figures, a list of research projects and papers, experience, and a footer with an Oxford skyline drawn in characters. Academic portfolio, personal website.">
+<meta name="description" content="Sanjay Vonk: reliable AI and statistical inference, University of Oxford.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;100,500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ox:#0b2a4f;--ox2:#082040;--on-ox:#f2f5f9;--on-ox2:#a9bbd1;
+--bg:light-dark(#ffffff,#0c1522);--ink:light-dark(#121821,#e9eef4);--soft:light-dark(#4d5866,#a3afbd);
+--rule:light-dark(#dfe4ea,#223349);--acc:#ff5b3a;--acc-ink:light-dark(#d23b1b,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sans{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:100%}
+
+header.hero{position:relative;background:var(--ox);color:var(--on-ox);min-height:min(92vh,860px);display:flex;flex-direction:column;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px max(5vw,16px)}
+nav .me{font:700 18px/1 Archivo,sans-serif;font-stretch:112%;text-decoration:none}
+nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;font:500 15px/1 Archivo,sans-serif}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero-body{position:relative;flex:1;display:flex;align-items:flex-end;padding:0 max(5vw,16px) clamp(40px,7vw,88px);pointer-events:none}
+.hero-body .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(48px,8.5vw,112px);letter-spacing:-.01em}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:34ch;margin:0 0 22px;color:var(--on-ox)}
+.where{font:500 15px/1.5 Archivo,sans-serif;color:var(--on-ox2);margin:18px 0 0}
+.acts{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:700 15px/1 Archivo,sans-serif;text-decoration:none;border:1.5px solid var(--on-ox)}
+.btn.solid{background:var(--on-ox);color:var(--ox)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.portrait{display:block;margin-left:auto;width:clamp(200px,24vw,340px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;margin-bottom:clamp(20px,2.6vw,32px);border:2px solid var(--on-ox)}
+
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.kicker{font:500 15px/1.4 Archivo,sans-serif;color:var(--soft);margin:0 0 14px}
+.feat h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:22px}
+.feat p{max-width:60ch}
+.note{font-size:15px;color:var(--soft);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
+.figs{display:grid;gap:34px}
+.fig .big{font:800 clamp(44px,6vw,76px)/1 Archivo,sans-serif;font-stretch:112%;display:flex;align-items:baseline;gap:.25em;flex-wrap:wrap}
+.fig .big span{color:var(--soft);font-weight:500;font-size:.55em}
+.fig .big em{font-style:normal;color:var(--acc-ink)}
+.fig p{margin:8px 0 12px;font-size:16px;color:var(--soft)}
+.bars{display:grid;gap:6px}.bars>div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;font:500 14px/1 Archivo,sans-serif;color:var(--soft)}
+.bar{height:12px;background:var(--rule)}.bar i{display:block;height:100%;background:var(--soft)}.bar.on i{background:var(--acc)}
+
+.work{border-top:1px solid var(--rule)}
+.work h2,.pubs h2,.cv h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:clamp(22px,3vw,40px)}
+.proj{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,.9fr);gap:12px 32px;padding:26px 0;border-top:1px solid var(--rule)}
+.proj .yr{font:700 16px/1.6 Archivo,sans-serif;color:var(--soft)}
+.proj h3{font-size:clamp(21px,2.2vw,26px);font-stretch:100%;line-height:1.2;margin-bottom:8px}
+.proj p{margin:0;max-width:62ch}
+.proj .side{font:500 15px/1.5 Archivo,sans-serif;color:var(--soft)}
+.proj .side a{display:inline-block;color:var(--acc-ink);font-weight:700;margin:0 16px 6px 0;text-underline-offset:4px}
+.proj .award{color:var(--ink)}
+
+.pubs{background:light-dark(#f3f5f8,#101c2c)}
+.pub{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--rule)}
+.pub b{font-weight:500}
+.pub span{font:500 15px/1.6 Archivo,sans-serif;color:var(--soft)}
+.pub a{color:var(--acc-ink);font-weight:700;text-underline-offset:4px}
+
+.cv .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 48px}
+.row{padding:14px 0;border-top:1px solid var(--rule)}
+.row b{display:block;font:700 17px/1.35 Archivo,sans-serif}
+.row span{font-size:16px;color:var(--soft)}
+
+footer{position:relative;background:var(--ox2);color:var(--on-ox);overflow:hidden;padding-bottom:clamp(280px,36vw,480px)}
+#sky{position:absolute;inset:0;display:block;width:100%;height:100%}
+footer .band{position:relative;z-index:1;pointer-events:none}
+footer .band a{pointer-events:auto}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.foot h2{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
+.foot a{font:700 18px/1.4 Archivo,sans-serif;text-underline-offset:5px}
+.foot small{font:500 14px/1.5 Archivo,sans-serif;color:var(--on-ox2)}
+
+@media(max-width:820px){
+.hero-body .wrap,.feat .wrap{grid-template-columns:minmax(0,1fr)}
+.proj{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<canvas id="field" aria-hidden="true"></canvas>
+<nav>
+<a class="me" href="#">Sanjay Vonk</a>
+<ul><li><a href="#research">Research</a></li><li><a href="#papers">Papers</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+<div class="hero-body"><div class="wrap">
+<div>
+<h1>Sanjay<br>Vonk</h1>
+<p class="where">MSc Statistical Science, University of Oxford</p>
+</div>
+<div>
+<img class="portrait" src="headshot.jpeg" alt="Sanjay Vonk" width="480" height="640">
+<p class="lede">I build AI systems that know when to answer, when to ask, and when to hand over, with error guarantees that hold in finite samples.</p>
+<div class="acts"><a class="btn solid" href="#research">See the research</a><a class="btn" href="https://sanjayvonk.github.io/docs/CVs/CV.pdf">Download CV</a></div>
+</div>
+</div></div>
+</header>
+
+<main>
+<section class="band feat" id="research"><div class="wrap">
+<div>
+<p class="kicker">Featured research · Independent, 2026</p>
+<h2>Letting an assistant ask first more than doubles what it can answer reliably</h2>
+<p>Language-model assistants usually guess when a request is ambiguous. I built a controller that sits on top of any model and decides, request by request, whether to answer, ask a clarifying question or hold back. It keeps the share of unsatisfactory answers below a chosen target, with a finite-sample guarantee that holds however requests arrive.</p>
+<p>Tested on 1,000 held-out conversations, the guarantee held in every replay, at every reliability level.</p>
+<p class="note">Users are simulated, each with a private goal, and satisfaction is judged by a model that sees that goal. Manuscript in preparation; technical details on request.</p>
+</div>
+<div class="figs">
+<div class="fig">
+<div class="big">30% <span>to</span> <em>66%</em></div>
+<p>of requests answered at a 90% reliability target, without and with up to two clarifying questions</p>
+<div class="bars"><div><span>Without</span><div class="bar"><i style="width:30%"></i></div></div><div><span>With</span><div class="bar on"><i style="width:66%"></i></div></div></div>
+</div>
+<div class="fig">
+<div class="big">80% <span>to</span> <em>92%</em></div>
+<p>of users satisfied with the answer, before and after clarification</p>
+<div class="bars"><div><span>Before</span><div class="bar"><i style="width:80%"></i></div></div><div><span>After</span><div class="bar on"><i style="width:92%"></i></div></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band work"><div class="wrap">
+<h2>More research</h2>
+<div id="projects"></div>
+</div></section>
+
+<section class="band pubs" id="papers"><div class="wrap">
+<h2>Papers and talks</h2>
+<div id="papers-list"></div>
+</div></section>
+
+<section class="band cv" id="cv"><div class="wrap">
+<h2>Experience and education</h2>
+<div class="cols" id="cv-list"></div>
+</div></section>
+</main>
+
+<footer id="contact">
+<div class="band"><div class="wrap foot">
+<div>
+<h2>Get in touch</h2>
+<a href="mailto:sanjay.vonk@stats.ox.ac.uk">sanjay.vonk@stats.ox.ac.uk</a>
+</div>
+<small>Oxford, United Kingdom · <a href="https://github.com/sanjayvonk">GitHub</a></small>
+</div></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+</footer>
+
+<script src="content.js?v=7"></script>
+<script src="skyline.js?v=12"></script>
+<script>
+{
+const S='https://sanjayvonk.github.io';
+const projects=[
+ {yr:'2025',t:'Risk control for teams of agents',d:'Calibrating each agent on its own can miss risk that only appears when they act together. I developed a system-level controller and tested it on drones navigating among pedestrians.',side:'Working paper',links:[['Interactive page',S+'/multi_agent_risk_control/'],['Paper',S+'/docs/MultiAgentRiskControl.pdf']]},
+ {yr:'2024',t:'Brain tumour segmentation with calibrated uncertainty',d:'A U-Net segments glioma sub-regions on MRI, and conformal risk control bounds how much tumour goes undetected. The 3D viewer shows where the model is unsure, including a lesion the segmentation misses but the uncertainty flags.',side:'<span class="award">Turing Honours Award, best ML project</span><br>Presented at TMDL ’24',links:[['3D viewer',S+'/brain-tumour/'],['Paper',S+'/docs/Enhancing_Tumor_Segmentation_using_Conformal_Prediction.pdf']]},
+ {yr:'2026',t:'When should an agent ask what you meant?',d:'With G-Research: evaluations of when an agent should route an ambiguous instruction and when it should ask the user.',side:'In progress',links:[]},
+ {yr:'2026',t:'Risk-controlled autonomy across decision systems',d:'Online accept-or-defer policies benchmarked in six held-out experiments, from digit recognition and chest X-rays to intent routing, including drift and sparse feedback.',side:'Manuscript in preparation',links:[]},
+ {yr:'2026',t:'Learning when to stop: earlier alarms for vaccine safety',d:'An anytime-valid monitor that learns how to spread its evidence across 13 adverse-event streams. In a retrospective simulation calibrated to the Oxford–AstraZeneca rollout, it raised an alarm after about 0.63 million vaccinations, or about 2.6 million with a conservative reporting-lag adjustment: roughly half the 5–5.5 million exposures before Europe’s first major pause.',side:'Graduate Seminar, St Peter’s College, Oxford',links:[['Paper',S+'/docs/learning_when_to_stop.pdf']]}
+];
+const papers=[
+ ['Distribution-free risk control for multi-agent decision systems','Working paper, 2025',S+'/docs/MultiAgentRiskControl.pdf'],
+ ['Enhancing tumour segmentation using conformal prediction','TMDL ’24',S+'/docs/Enhancing_Tumor_Segmentation_using_Conformal_Prediction.pdf'],
+ ['Conditional coverage in conformal prediction','Manuscript in preparation',S+'/docs/Conditional_Coverage_Conformal_Paper.pdf'],
+ ['Online risk control for multi-turn LLM assistants','Manuscript in preparation','']
+];
+const cv=[
+ ['University of Oxford','MSc Statistical Science, St Peter’s College · 2026–2027'],
+ ['Erasmus University Rotterdam','BSc Econometrics and Operations Research, 8.19/10 · Honours student (HonEURs) · 2021–2026'],
+ ['Research assistant, Erasmus University','Machine learning for U.S. equity returns with Dr Onno Kleen · 2025–2026'],
+ ['Teaching assistant, Machine Learning in Econometrics','Graduate lectures and notebooks on conformal prediction · 2025'],
+ ['Quantitative research intern, MyArtBroker','Online learning to calibrate art price intervals · 2024–2025'],
+ ['Quantitative research intern, Velador Associates','U.S. Treasury signals and portfolio optimisation · 2024']
+];
+const lk=l=>l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('');
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div class="yr">${p.yr}</div><div><h3>${p.t}</h3><p>${p.d}</p></div><div class="side">${lk(p.links)}<div>${p.side}</div></div></article>`).join('');
+document.getElementById('papers-list').innerHTML=papers.map(([t,s,u])=>`<div class="pub"><b>${t}</b><span>${s}${u?` · <a href="${u}">PDF</a>`:''}</span></div>`).join('');
+document.getElementById('cv-list').innerHTML=cv.map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('');
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO='ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+const hash=(x,y)=>{let h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
+const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+
+const fc=document.getElementById('field'),fx=fc.getContext('2d');
+let W=0,H=0,dpr=1,cell=18,mouse={x:-1e4,y:-1e4,on:false},cur={x:0,y:0};
+const sizeF=()=>{dpr=Math.min(devicePixelRatio||1,2);W=fc.clientWidth;H=fc.clientHeight;fc.width=W*dpr;fc.height=H*dpr;cell=W<600?15:18;cur.x=W*.72;cur.y=H*.42};
+const hero=fc.parentElement;
+hero.addEventListener('pointermove',e=>{const r=fc.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=true});
+hero.addEventListener('pointerleave',()=>{mouse.on=false});
+const low=' .·:-=';const high='+×x#%@';
+const drawF=t=>{
+ fx.setTransform(dpr,0,0,dpr,0,0);fx.clearRect(0,0,W,H);
+ const tx=mouse.on?mouse.x:W*(.62+.18*Math.sin(t/4200)),ty=mouse.on?mouse.y:H*(.38+.16*Math.sin(t/3100+1));
+ cur.x+=(tx-cur.x)*.12;cur.y+=(ty-cur.y)*.12;
+ const tau=.62,r2=(Math.min(W,H)*.26)**2;
+ fx.font=`500 ${cell*.72}px ${MONO}`;fx.textAlign='center';fx.textBaseline='middle';
+ for(let y=cell/2;y<H;y+=cell)for(let x=cell/2;x<W;x+=cell){
+  const n=noise(x/140+t/9000,y/140-t/12000);
+  const d2=(x-cur.x)**2+(y-cur.y)**2;
+  const c=.55*n+.6*Math.exp(-d2/r2)-.08*(x<W*.5?1:0);
+  if(c>=tau){const k=Math.min(1,(c-tau)/.3);fx.fillStyle=k>.55?'#ff5b3a':`rgba(242,245,249,${.55+.45*k})`;fx.fillText(high[Math.min(5,Math.floor(k*6))],x,y)}
+  else{const k=Math.max(0,c)/tau;const ch=low[Math.floor(k*5.99)];if(ch!==' '){fx.fillStyle=`rgba(169,187,209,${.08+.22*k})`;fx.fillText(ch,x,y)}}
+ }
+};
+
+const sc=document.getElementById('sky'),SKY=Skyline(sc,{scene:()=>parseFloat(getComputedStyle(sc.parentElement).paddingBottom)});
+const sizeAll=()=>{sizeF();SKY.size();drawF(0);SKY.draw(0)};
+new ResizeObserver(sizeAll).observe(document.body);
+sizeAll();
+if(!still){const vis=new Set();const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vis.add(e.target):vis.delete(e.target)});io.observe(fc);io.observe(sc);
+ const loop=t=>{if(vis.has(fc))drawF(t);if(vis.has(sc))SKY.draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>

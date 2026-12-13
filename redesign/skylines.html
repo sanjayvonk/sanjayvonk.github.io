@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxford skyline versions</title>
+<meta name="claude:search" content="Side-by-side comparison of every version of the ASCII Oxford skyline footer made so far, in order: the original solid silhouette, the shaded moonlit picture with a light sweep, the outline line-art version, the detailed fine-glyph picture, and the current version with snow.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#082040;color:#f2f5f9;font:16px/1.5 Archivo,sans-serif}
+header{padding:40px max(5vw,16px) 10px}
+h1{font:800 clamp(30px,4vw,48px)/1.05 Archivo,sans-serif;font-stretch:112%;margin:0 0 8px}
+header p{margin:0;color:#a9bbd1;max-width:60ch}
+section{border-top:1px solid rgba(255,255,255,.14);margin-top:30px}
+.lab{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:18px max(5vw,16px) 0}
+.lab b{font:800 22px/1.2 Archivo,sans-serif}
+.lab span{color:#a9bbd1}
+.lab i{font-style:normal;font-weight:700;color:#ff8a6e}
+canvas{display:block;width:100%;height:clamp(280px,36vw,480px)}
+</style>
+</head>
+<body>
+<header><h1>Every Oxford skyline so far</h1><p>In the order you saw them. Move your cursor over each one; they all react to it. Version 1 also came back a second time, unchanged, so it appears once.</p></header>
+<section><div class="lab"><b>1. Original</b><span>Solid silhouette in dense characters, a few coral windows, slow flicker.</span></div><canvas id="c1"></canvas></section>
+<section><div class="lab"><b>2. Shaded with sweep</b><span>Moonlit picture with a diagonal light sweeping left to right. This one had the characters that drifted upward.</span></div><canvas id="c2"></canvas></section>
+<section><div class="lab"><b>3. Line art</b><span>Crisp outlines with slashes and pipes, very still.</span></div><canvas id="c3"></canvas></section>
+<section><div class="lab"><b>4. Detailed picture</b><span>Finer characters, more buildings and craters on the moon; assembles from left to right.</span></div><canvas id="c4"></canvas></section>
+<section><div class="lab"><b>5. Snow</b><span>Version 2 without the upward drift, plus loose snowflakes.</span></div><canvas id="c5"></canvas></section>
+<section><div class="lab"><b>6. New</b><i>live on Field</i><span>Version 2’s sweep and shimmer, a bit more detail, snow on the character grid that settles on roofs.</span></div><canvas id="c6"></canvas></section>
+
+<script src="skylines/sky1.js?v=1"></script>
+<script src="skylines/sky2.js?v=1"></script>
+<script src="skylines/sky3.js?v=1"></script>
+<script src="skylines/sky4.js?v=1"></script>
+<script src="skylines/sky5.js?v=1"></script>
+<script src="skylines/sky6.js?v=1"></script>
+<script>
+{
+const S=[1,2,3,4,5,6].map(n=>window['Sky'+n](document.getElementById('c'+n)));
+const vis=new Set();const io=new IntersectionObserver(es=>{for(const e of es){const i=+e.target.id.slice(1)-1;e.isIntersecting?vis.add(i):vis.delete(i)}});
+[1,2,3,4,5,6].forEach(n=>io.observe(document.getElementById('c'+n)));
+const sizeAll=()=>S.forEach(s=>s.size());let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(sizeAll,200)});
+document.fonts.ready.then(()=>{sizeAll();const loop=t=>{for(const i of vis)S[i].draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Vonk · guarantees</title>
+<meta name="claude:search" content="Research homepage in the style of a scientific figure: white page, condensed type, panel letters A to D. Four small charts draw themselves live, each showing an error rate settling on a dashed orange target line in green while grey fixed rules drift above or below, across handwritten digits, chest X-rays, customer messages and a distribution shift.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111413);--ink:light-dark(#1d1f1e,#eef0ef);--soft:light-dark(#6b706d,#9aa19d);--rule:light-dark(#d9dcda,#2b302d);--green:#2e9b4f;--orange:#f39c26;--grey:light-dark(#9a9e9b,#6f7571)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Helvetica Neue",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:400;line-height:1.05;margin:0}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1.5px solid var(--rule);font:500 17px/1 "Barlow Condensed",sans-serif}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decoration:none}nav a:hover{color:var(--green)}
+.top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:0;border-bottom:1.5px solid var(--rule)}
+.intro{padding:clamp(28px,4vw,56px) max(3vw,16px) 28px max(5vw,16px);border-right:1.5px solid var(--rule)}
+.intro h1{font-size:clamp(44px,5.6vw,80px);font-weight:300}
+.intro h1 b{font-weight:600}
+.intro p{color:var(--soft);max-width:36ch}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:18px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:22px;height:3px;background:var(--grey)}
+.key .g i{background:var(--green)}.key .o i{background:repeating-linear-gradient(90deg,var(--orange) 0 5px,transparent 5px 9px)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pnl{position:relative;padding:18px 18px 10px 22px;border-bottom:1.5px solid var(--rule)}
+.pnl:nth-child(odd){border-right:1.5px solid var(--rule)}
+.pnl:nth-last-child(-n+2){border-bottom:0}
+.pnl header{display:flex;gap:12px;align-items:baseline}
+.pnl header b{font:600 44px/1 "Barlow Condensed",sans-serif}
+.pnl header span{font:400 20px/1.1 "Barlow Condensed",sans-serif;color:var(--soft)}
+.pnl canvas{display:block;width:100%;height:190px;margin-top:6px}
+.replay{position:absolute;right:14px;top:14px;font:500 14px/1 Barlow,sans-serif;background:none;border:1px solid var(--rule);color:var(--soft);min-height:36px;padding:0 12px;cursor:pointer}
+.replay:hover{color:var(--ink);border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px clamp(24px,4vw,64px)}
+.cols>h2{font-size:clamp(34px,3.6vw,48px);font-weight:400}
+.n{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:18px}
+.n div{font:300 clamp(54px,6vw,84px)/1 "Barlow Condensed",sans-serif}.n b{font-weight:600;color:var(--green)}
+.n small{display:block;font:400 15px/1.4 Barlow,sans-serif;color:var(--soft);max-width:24ch;margin-top:6px}
+.note{color:var(--soft);font-size:15px;max-width:60ch}
+section+section{border-top:1.5px solid var(--rule)}
+.proj{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.8fr);gap:6px 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.proj .yr{font:500 20px/1.3 "Barlow Condensed",sans-serif;color:var(--soft)}
+.proj h3{font-size:24px;font-weight:500;margin-bottom:4px}.proj p{margin:0}
+.proj .side{font-size:15px;color:var(--soft)}.proj .side a{color:var(--green);font-weight:600;margin-right:12px}
+.pub{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--rule)}.pub span{color:var(--soft);font-size:15px}.pub a{color:var(--green);font-weight:600}
+.row{padding:12px 0;border-top:1px solid var(--rule)}.row b{display:block;font-weight:600}.row span{color:var(--soft);font-size:15px}
+.cvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px}
+footer{background:var(--green);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 100px}
+footer h2{font-size:clamp(44px,7vw,96px);font-weight:300}footer a{font-size:22px;font-weight:600}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}.intro{border-right:0;border-bottom:1.5px solid var(--rule)}.panels{grid-template-columns:minmax(0,1fr)}.pnl:nth-child(odd){border-right:0}.pnl:nth-last-child(2){border-bottom:1.5px solid var(--rule)}.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><span>Sanjay Vonk</span><ul><li><a href="#research">Research</a></li><li><a href="#papers">Papers</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<header class="top">
+<div class="intro">
+<h1>Error rates that <b>stay where you set them</b></h1>
+<p>I build controllers that let AI systems act on their own while the errors that matter stay below a chosen level, on any sequence of data, with finite-sample guarantees. MSc Statistical Science, University of Oxford.</p>
+<div class="key"><span class="g"><i></i>online controller</span><span><i></i>fixed rules</span><span class="o"><i></i>target</span></div>
+</div>
+<div class="panels" id="panels"></div>
+</header>
+<main>
+<section class="band" id="research"><div class="wrap cols">
+<h2>Featured: asking first</h2>
+<div>
+<div class="n"><div>30→<b>66%</b><small>of requests answered at a 90% reliability target, without and with clarifying questions</small></div><div>80→<b>92%</b><small>of users satisfied after clarification</small></div></div>
+<p class="note">An assistant that may ask before it answers keeps unsatisfactory answers below target and handles more than twice as many requests. 1,000 held-out simulated users, judged by a model that sees each user's goal. Manuscript in preparation; details on request.</p>
+</div></div></section>
+<section class="band"><div class="wrap cols"><h2>Research</h2><div id="projects"></div></div></section>
+<section class="band" id="papers"><div class="wrap cols"><h2>Papers</h2><div id="papers-list"></div></div></section>
+<section class="band" id="cv"><div class="wrap cols"><h2>Experience</h2><div class="cvg" id="cv-list"></div></div></section>
+</main>
+<footer id="contact"><h2>Get in touch</h2><a id="mail" href="#"></a></footer>
+
+<script src="content.js?v=7"></script>
+<script>
+{
+renderSite();
+const m=document.getElementById('mail');m.href='mailto:'+SITE.email;m.textContent=SITE.email;
+// Panels: illustrative curves only (random error streams), not the method.
+const PANELS=[
+ {L:'A',t:'Handwritten digits',y:'error rate',a:.05,max:.1},
+ {L:'B',t:'Missed diagnoses on chest X-rays',y:'missed rate',a:.02,max:.06},
+ {L:'C',t:'Reconsidering customer messages',y:'error rate',a:.05,max:.12},
+ {L:'D',t:'After a distribution shift',y:'rolling error',a:.05,max:.15,shift:true}
+];
+const host=document.getElementById('panels');
+host.innerHTML=PANELS.map((p,i)=>`<div class="pnl"><header><b>${p.L}</b><span>${p.t}</span></header><canvas id="c${i}" aria-label="${p.t}: error settling on target"></canvas><button class="replay" data-i="${i}">Replay</button></div>`).join('');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=()=>{const s=document.createElement('i');document.body.appendChild(s);const r={};for(const k of ['--green','--orange','--grey','--soft','--rule','--ink']){s.style.color=`var(${k})`;r[k]=getComputedStyle(s).color}s.remove();return r};
+const N=2400;
+const gen=p=>{
+ const run=(pf,win)=>{const out=[];let s=0,q=[];for(let t=0;t<N;t++){const e=Math.random()<pf(t)?1:0;if(win){q.push(e);if(q.length>win)q.shift();out.push(q.reduce((a,b)=>a+b,0)/q.length)}else{s+=e;out.push(s/(t+1))}}return out};
+ const a=p.a,win=p.shift?260:0,half=N/2;
+ const green=run(t=>p.shift&&t>half?a+a*.9*Math.exp(-(t-half)/25):a*(t<150?1.5:1),win);
+ const greys=[.55,.75,1.25,1.5,1.8].map(f=>run(t=>p.shift&&t>half?a*f*1.9:a*f,win));
+ const fixed=run(t=>p.shift&&t>half?a*1.9:a*1.03,win);
+ return{green,greys,fixed};
+};
+const state=PANELS.map(p=>({p,d:gen(p),t0:performance.now()+Math.random()*400}));
+document.querySelectorAll('.replay').forEach(b=>b.addEventListener('click',()=>{const s=state[b.dataset.i];s.d=gen(s.p);s.t0=performance.now()}));
+let C=col();
+const draw=now=>{
+ state.forEach((s,i)=>{
+  const cv=document.getElementById('c'+i),W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const l=44,r=8,tp=8,b=26,X=t=>l+(W-l-r)*t/N,Y=v=>tp+(H-tp-b)*(1-Math.min(v,s.p.max)/s.p.max);
+  g.strokeStyle=C['--rule'];g.lineWidth=1;g.beginPath();g.moveTo(l,tp);g.lineTo(l,H-b);g.lineTo(W-r,H-b);g.stroke();
+  g.fillStyle=C['--soft'];g.font='13px Barlow,sans-serif';g.textAlign='right';g.textBaseline='middle';
+  for(const v of [0,s.p.a,s.p.max]){g.fillText((v*100).toFixed(v<.1&&v>0?0:0)+'%',l-6,Y(v))}
+  g.textAlign='center';g.fillText('decisions processed →',l+(W-l-r)/2,H-8);
+  const k=Math.min(N,Math.floor((now-s.t0)/2.2));
+  if(s.p.shift){g.strokeStyle=C['--soft'];g.setLineDash([2,3]);g.beginPath();g.moveTo(X(N/2),tp);g.lineTo(X(N/2),H-b);g.stroke();g.setLineDash([])}
+  const line=(a,c,w,from)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let t=from;t<k;t++){t===from?g.moveTo(X(t),Y(a[t])):g.lineTo(X(t),Y(a[t]))}g.stroke()};
+  for(const a of s.d.greys){g.globalAlpha=.5;line(a,C['--grey'],1,40)}g.globalAlpha=1;
+  line(s.d.fixed,'#555',1.5,40);
+  g.strokeStyle=C['--orange'];g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.moveTo(l,Y(s.p.a));g.lineTo(W-r,Y(s.p.a));g.stroke();g.setLineDash([]);
+  line(s.d.green,C['--green'],2.6,40);
+  if(k>40&&k<=N){const v=s.d.green[k-1];g.fillStyle=C['--green'];g.beginPath();g.arc(X(k-1),Y(v),4.5,0,7);g.fill()}
+ });
+ requestAnimationFrame(draw);
+};
+requestAnimationFrame(draw);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>C=col());
+}
+</script>
+</body>
+</html>

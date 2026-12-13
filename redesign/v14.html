@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Vonk · flow</title>
+<meta name="claude:search" content="Homepage that paints itself: thousands of particles trace a slowly changing flow field across a white page, building a generative painting in ink blue, coral and black; the cursor stirs a vortex into it, a button starts a new painting and another saves it as an image. Name and short bio sit on top, then research, papers and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,700;125,900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14171f;--soft:#5b6070;--rule:#e2e4ea;--blue:#1f2f9e;--acc:#ff5b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+header{position:relative;height:100vh;min-height:560px;max-height:980px;overflow:hidden}
+#art{position:absolute;inset:0;width:100%;height:100%;display:block}
+nav{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(4vw,16px);font:600 14px/1 Archivo,sans-serif}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}nav a{text-decoration:none;background:#fff;padding:4px 6px}
+.card{position:absolute;left:max(4vw,16px);bottom:clamp(20px,4vw,48px);background:#fff;padding:clamp(18px,2.4vw,30px);max-width:min(560px,calc(100% - 32px));box-shadow:0 0 0 1px var(--ink)}
+.card h1{margin:0 0 10px;font:900 clamp(44px,6.4vw,92px)/.92 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.card p{margin:0 0 14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{font:700 14px/1 Archivo,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.tools button:hover{background:var(--ink);color:#fff}.tools button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sw{display:inline-flex;gap:6px;align-items:center;margin-left:4px}
+.sw button{width:30px;min-height:30px;padding:0;border-radius:50%}
+.band{padding:clamp(40px,6vw,90px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h2{font:900 clamp(32px,4.4vw,56px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;margin:0 0 24px}
+.feat{display:flex;gap:48px;flex-wrap:wrap}.feat b{display:block;font:900 clamp(52px,6vw,88px)/1 Archivo,sans-serif;font-stretch:125%;color:var(--blue)}.feat span{color:var(--soft);display:block;max-width:26ch}
+.proj{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,.8fr);gap:8px 28px;padding:20px 0;border-top:1px solid var(--rule)}
+.proj .yr{font:700 15px/1.7 Archivo,sans-serif;color:var(--soft)}.proj h3{font:700 22px/1.25 Archivo,sans-serif;margin:0 0 6px}.proj p{margin:0}
+.proj .side{font:500 14px/1.5 Archivo,sans-serif;color:var(--soft)}.proj .side a{color:var(--blue);font-weight:700;margin-right:12px}
+.pub{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--rule)}.pub span{font:500 14px/1.7 Archivo,sans-serif;color:var(--soft)}.pub a{color:var(--blue);font-weight:700}
+.cvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}.row{padding:14px 0;border-top:1px solid var(--rule)}.row b{display:block;font:700 17px/1.35 Archivo,sans-serif}.row span{color:var(--soft)}
+footer{background:var(--blue);color:#fff;padding:clamp(40px,6vw,80px) max(4vw,16px) 100px}footer a{font:700 clamp(22px,3vw,32px)/1.4 Archivo,sans-serif}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<canvas id="art" aria-label="A generative flow-field painting drawing itself"></canvas>
+<nav><span>Sanjay Vonk</span><ul><li><a href="#research">Research</a></li><li><a href="#papers">Papers</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div class="card">
+<h1>Sanjay Vonk</h1>
+<p>Statistics for AI that knows when to answer, when to ask and when to hand over. MSc Statistical Science, University of Oxford.</p>
+<div class="tools"><button id="new">New painting</button><button id="save">Save it</button><span class="sw" id="sw"></span></div>
+</div>
+</header>
+<main>
+<section class="band" id="research"><div class="wrap"><h2>Asking first</h2><div class="feat">
+<div><b>66%</b><span>of requests answered at a 90% reliability target when the assistant may ask first, up from 30%</span></div>
+<div><b>92%</b><span>of simulated users satisfied after clarification, up from 80%</span></div>
+<div><b>1,000</b><span>held-out conversations; the guarantee held in every replay. Details on request.</span></div>
+</div></div></section>
+<section class="band"><div class="wrap"><h2>Research</h2><div id="projects"></div></div></section>
+<section class="band" id="papers" style="background:#f4f5f8"><div class="wrap"><h2>Papers</h2><div id="papers-list"></div></div></section>
+<section class="band" id="cv"><div class="wrap"><h2>Experience</h2><div class="cvg" id="cv-list"></div></div></section>
+</main>
+<footer id="contact"><a id="mail" href="#"></a></footer>
+
+<script src="content.js?v=7"></script>
+<script>
+{
+renderSite();
+const ml=document.getElementById('mail');ml.href='mailto:'+SITE.email;ml.textContent=SITE.email;
+const cv=document.getElementById('art'),g=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PALS=[['#1f2f9e','#ff5b3a','#14171f'],['#0f6e56','#ffd23f','#14171f'],['#d4537e','#1f2f9e','#ffd23f'],['#14171f','#14171f','#ff5b3a']];
+let pal=0,W,H,dpr,P=[],seed=Math.random()*1000,mouse={x:-1e4,y:-1e4},t=0;
+document.getElementById('sw').innerHTML=PALS.map((p,i)=>`<button aria-label="Palette ${i+1}" data-i="${i}" style="background:conic-gradient(${p[0]} 0 50%,${p[1]} 0 80%,${p[2]} 0)"></button>`).join('');
+const hash=(x,y)=>{let h=Math.sin(x*127.1+y*311.7+seed)*43758.5453;return h-Math.floor(h)};
+const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const fbm=(x,y)=>noise(x,y)*.6+noise(x*2.1,y*2.1)*.3+noise(x*4.3,y*4.3)*.1;
+const reset=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);seed=Math.random()*1000;t=0;
+ const n=Math.round(Math.min(2600,W*H/420));P=[];for(let i=0;i<n;i++)P.push(spawn(i))};
+const spawn=i=>{const c=Math.random();return{x:Math.random()*W,y:Math.random()*H,life:60+Math.random()*240,c:c<.62?0:c<.9?1:2,w:c<.62?.7:c<.9?1.1:.5}};
+const hdr=cv.parentElement;hdr.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});hdr.addEventListener('pointerleave',()=>mouse={x:-1e4,y:-1e4});
+const step=()=>{
+ t+=.0016;const S=1/Math.max(260,W*.22),R2=(Math.min(W,H)*.18)**2,cols=PALS[pal];
+ for(let k=0;k<3;k++){g.strokeStyle=cols[k];g.globalAlpha=k===2?.14:.08;g.beginPath();
+  for(let i=0;i<P.length;i++){const p=P[i];if(p.c!==k)continue;
+   let a=fbm(p.x*S+t,p.y*S-t*.7)*Math.PI*4.2;let vx=Math.cos(a),vy=Math.sin(a);
+   const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;if(d2<R2){const f=(1-d2/R2)*2.2;vx+=-dy/Math.sqrt(d2+1)*f;vy+=dx/Math.sqrt(d2+1)*f}
+   const nx=p.x+vx*1.4,ny=p.y+vy*1.4;g.moveTo(p.x,p.y);g.lineTo(nx,ny);p.x=nx;p.y=ny;
+   if(--p.life<0||nx<0||ny<0||nx>W||ny>H)P[i]=spawn(i);}
+  g.lineWidth=k===1?1.1:.8;g.stroke()}
+ g.globalAlpha=1;
+};
+document.getElementById('new').onclick=reset;
+document.getElementById('sw').onclick=e=>{const b=e.target.closest('button');if(b){pal=+b.dataset.i;reset()}};
+document.getElementById('save').onclick=()=>{const a=document.createElement('a');a.download='flow.png';a.href=cv.toDataURL('image/png');a.click()};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(reset,250)});
+reset();
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+if(still){for(let i=0;i<500;i++)step()}else{const loop=()=>{if(vis){step();step()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>

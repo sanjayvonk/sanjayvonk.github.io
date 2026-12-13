@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Vonk · ripple</title>
+<meta name="claude:search" content="Research homepage with a full-screen Oxford-blue water surface made of text characters. Moving the cursor drops ripples that spread, interfere and bend around the person's name, which stands in the water like stone; clicks make larger splashes. Below are the featured result, projects, papers and experience, ending in an ASCII Oxford skyline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,700;112,800;125,900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ox:#0b2a4f;--ox2:#082040;--on:#f2f5f9;--on2:#a9bbd1;--bg:light-dark(#fff,#0c1522);--ink:light-dark(#121821,#e9eef4);--soft:light-dark(#4d5866,#a3afbd);--rule:light-dark(#dfe4ea,#223349);--acc:#ff5b3a;--acc-ink:light-dark(#d23b1b,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+h2,h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+header{position:relative;background:var(--ox);color:var(--on);height:100vh;min-height:560px;max-height:960px;overflow:hidden}
+#water{position:absolute;inset:0;width:100%;height:100%;display:block}
+nav{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px max(5vw,16px);font:500 15px/1 Archivo,sans-serif}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}nav a{text-decoration:none}
+.under{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(24px,5vw,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;pointer-events:none}
+.under p{font-size:clamp(19px,1.9vw,23px);line-height:1.45;max-width:36ch;margin:0}
+.under small{font:500 14px/1.4 Archivo,sans-serif;color:var(--on2);max-width:24ch;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.band{padding:clamp(40px,6vw,90px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.feat h2{font-size:clamp(30px,4vw,50px);margin-bottom:16px}
+.k{font:800 clamp(48px,6.5vw,84px)/1 Archivo,sans-serif;font-stretch:112%}.k em{font-style:normal;color:var(--acc-ink)}
+.k+p{margin:6px 0 24px;color:var(--soft)}
+.note{color:var(--soft);font-size:15px}
+.sec h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:22px}
+.proj{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,.9fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--rule)}
+.proj .yr{font:700 16px/1.6 Archivo,sans-serif;color:var(--soft)}.proj h3{font-size:22px;font-stretch:100%;margin-bottom:6px}.proj p{margin:0}
+.proj .side{font:500 15px/1.5 Archivo,sans-serif;color:var(--soft)}.proj .side a{color:var(--acc-ink);font-weight:700;margin-right:14px}
+.pub{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--rule)}.pub span{font:500 15px/1.6 Archivo,sans-serif;color:var(--soft)}.pub a{color:var(--acc-ink);font-weight:700}
+.cvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 48px}.row{padding:14px 0;border-top:1px solid var(--rule)}.row b{display:block;font:700 17px/1.35 Archivo,sans-serif}.row span{color:var(--soft)}
+footer{background:var(--ox2);color:var(--on)}footer .band{padding-bottom:10px}footer h2{font-size:clamp(30px,4vw,48px);margin-bottom:10px}
+footer a{font:700 18px/1.4 Archivo,sans-serif}
+#sky{display:block;width:100%;height:clamp(280px,36vw,480px)}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}.under small{display:none}}
+</style>
+</head>
+<body>
+<header>
+<canvas id="water" aria-hidden="true"></canvas>
+<h1 class="sr">Sanjay Vonk</h1>
+<nav><span style="font-weight:700">Oxford · Statistical Science</span><ul><li><a href="#research">Research</a></li><li><a href="#papers">Papers</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div class="under"><p>I build AI systems that know when to answer, when to ask, and when to hand over, with error guarantees that hold in finite samples.</p><small>Move to make ripples. Click for a bigger splash.</small></div>
+</header>
+<main>
+<section class="band" id="research"><div class="wrap feat">
+<div><h2>Letting an assistant ask first more than doubles what it can answer reliably</h2><p>A controller on top of any language model decides to answer, ask a clarifying question or hold back, keeping unsatisfactory answers below a target with a finite-sample guarantee.</p><p class="note">Independent research, 2026. 1,000 held-out simulated users; satisfaction judged by a model that sees each goal. Manuscript in preparation; details on request.</p></div>
+<div><div class="k">30% → <em>66%</em></div><p>of requests answered at a 90% reliability target</p><div class="k">80% → <em>92%</em></div><p>of users satisfied after clarification</p></div>
+</div></section>
+<section class="band sec"><div class="wrap"><h2>More research</h2><div id="projects"></div></div></section>
+<section class="band sec" id="papers" style="background:light-dark(#f3f5f8,#101c2c)"><div class="wrap"><h2>Papers and talks</h2><div id="papers-list"></div></div></section>
+<section class="band sec" id="cv"><div class="wrap"><h2>Experience and education</h2><div class="cvg" id="cv-list"></div></div></section>
+</main>
+<footer id="contact"><div class="band"><div class="wrap"><h2>Get in touch</h2><a id="mail" href="#"></a></div></div><canvas id="sky" aria-hidden="true"></canvas></footer>
+
+<script src="content.js?v=7"></script>
+<script src="skyline.js?v=11"></script>
+<script>
+{
+renderSite();
+const m=document.getElementById('mail');m.href='mailto:'+SITE.email;m.textContent=SITE.email;
+const cv=document.getElementById('water'),g=cv.getContext('2d'),hdr=cv.parentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RAMP=' .·:-=+*#%@';
+let W,H,dpr,cw,ch,cols,rows,a,b,wall,last=null,idle=0;
+const build=()=>{
+ dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ cw=W<600?9:11;ch=cw*1.35;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);a=new Float32Array(cols*rows);b=new Float32Array(cols*rows);wall=new Uint8Array(cols*rows);
+ const o=document.createElement('canvas'),x=o.getContext('2d');o.width=cols;o.height=rows;
+ const lines=W<700?['SANJAY','VONK']:['SANJAY VONK'],fs=Math.min(cols/(lines[0].length*.78),rows*.62/lines.length);
+ x.font=`900 ${fs}px Archivo,"Arial Black",sans-serif`;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+ lines.forEach((l,i)=>x.fillText(l,cols/2,rows*.47+(i-(lines.length-1)/2)*fs*.92));
+ const d=x.getImageData(0,0,cols,rows).data;for(let i=0;i<cols*rows;i++)wall[i]=d[i*4+3]>110?1:0;
+};
+const drop=(px,py,amp,r)=>{const ci=Math.floor(px/cw),cj=Math.floor(py/ch);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const x=ci+i,y=cj+j;if(x<1||y<1||x>=cols-1||y>=rows-1)continue;const d=Math.hypot(i,j);if(d<=r)a[y*cols+x]+=amp*Math.cos(d/r*Math.PI/2)}};
+hdr.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(last){const n=Math.ceil(Math.hypot(x-last.x,y-last.y)/cw);for(let k=1;k<=n;k++)drop(last.x+(x-last.x)*k/n,last.y+(y-last.y)*k/n,.35,1)}last={x,y};idle=0});
+hdr.addEventListener('pointerleave',()=>last=null);
+hdr.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();drop(e.clientX-r.left,e.clientY-r.top,2,4)});
+const step=()=>{
+ for(let j=1;j<rows-1;j++)for(let i=1;i<cols-1;i++){const k=j*cols+i;if(wall[k]){b[k]=0;continue}
+  b[k]=((a[k-1]+a[k+1]+a[k-cols]+a[k+cols])*.5-b[k])*.986}
+ const t=a;a=b;b=t;
+};
+const draw=t=>{
+ if(++idle>90&&Math.random()<.04)drop(Math.random()*W,Math.random()*H,1.6,3);
+ step();step();
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.font=`600 ${ch*.78}px ui-monospace,Menlo,monospace`;g.textAlign='center';g.textBaseline='middle';
+ const ts=t/1000;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i,x=(i+.5)*cw,y=(j+.5)*ch;
+  if(wall[k]){let e=0;if(!wall[k-1]||!wall[k+1]||!wall[k-cols]||!wall[k+cols])e=1;g.fillStyle=e?'#ffffff':'rgba(242,245,249,.88)';g.fillText(e?'#':'@',x,y);continue}
+  const h=a[k],v=Math.min(1,Math.abs(h)*1.6);
+  if(v<.04){if(((i*7+j*13)%9)===0){g.fillStyle='rgba(169,187,209,.16)';g.fillText('.',x,y)}continue}
+  const c=RAMP[Math.min(10,1+Math.floor(v*10))];
+  g.fillStyle=v>.92?'#ff5b3a':h>0?`rgba(242,245,249,${.25+.75*v})`:`rgba(150,185,230,${.25+.7*v})`;g.fillText(c,x,y);
+ }
+};
+const sky=Skyline(document.getElementById('sky'));
+const sizeAll=()=>{build();sky.size()};new ResizeObserver(sizeAll).observe(document.body);
+(document.fonts?document.fonts.load('900 80px Archivo').catch(()=>{}):Promise.resolve()).then(()=>{sizeAll();
+ const vis=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vis.add(e.target):vis.delete(e.target)});io.observe(cv);io.observe(document.getElementById('sky'));
+ if(still){drop(W/2,H/2,3,6);for(let i=0;i<40;i++)step();draw(0);sky.draw(0)}
+ else{const loop=t=>{if(vis.has(cv))draw(t);if(vis.has(document.getElementById('sky')))sky.draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+});
+}
+</script>
+</body>
+</html>

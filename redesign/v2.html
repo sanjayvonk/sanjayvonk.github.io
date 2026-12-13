@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Vonk · threshold</title>
+<meta name="claude:search" content="Swiss-style research homepage in white, black and signal red. The hero is a live animation where falling dots, standing for requests, are sorted by a threshold line that follows the cursor: answered, asked again, or held back, with running percentages. Below are large figures, projects, papers and experience on a strict grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,800;125,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f4f4f4);--grey:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:100%;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:10px solid var(--ink);padding:16px max(4vw,16px);font-weight:500}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:stretch;padding-top:8px}
+.hero h1{font-size:clamp(52px,7.6vw,118px)}
+.hero h1 span{display:block}
+.lede{font-size:clamp(19px,1.8vw,22px);line-height:1.4;max-width:30ch;margin:26px 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:hover{background:var(--red);color:#fff;box-shadow:none}
+.stage{position:relative;min-height:min(72vh,640px);border-top:2px solid var(--ink)}
+#sim{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+.read{position:absolute;left:0;right:0;top:12px;display:flex;gap:28px;flex-wrap:wrap;pointer-events:none}
+.read div{font-size:14px;color:var(--grey)}.read b{display:block;font-size:clamp(30px,3.4vw,44px);font-stretch:125%;font-weight:800;color:var(--ink);line-height:1.05}
+.read .r b{color:var(--red)}
+.cap{position:absolute;left:0;bottom:-30px;font-size:14px;color:var(--grey)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px clamp(20px,4vw,64px);border-top:10px solid var(--ink);padding-top:22px}
+.cols>h2{font-size:clamp(28px,3vw,40px)}
+.num{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(20px,4vw,64px);padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.num b{font-size:clamp(48px,7vw,104px);font-stretch:125%;font-weight:900;line-height:.9;letter-spacing:-.03em}
+.num b i{font-style:normal;color:var(--red)}
+.num p{margin:0;max-width:52ch;font-size:18px}
+.lead2{font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:500;max-width:30ch;margin:0 0 18px}
+.small{font-size:15px;color:var(--grey);max-width:60ch}
+.proj{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,.8fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.proj .yr{font-weight:800;font-stretch:125%;font-size:22px}
+.proj h3{font-size:22px;font-stretch:100%;font-weight:700;letter-spacing:0;line-height:1.25;margin-bottom:6px}
+.proj p{margin:0;color:light-dark(#333,#c8c8c8)}
+.proj .side{font-size:15px;color:var(--grey)}.proj .side a{color:var(--red);font-weight:700;margin-right:14px}
+.pub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.pub span{color:var(--grey);font-size:15px}.pub a{color:var(--red);font-weight:700}
+.row{padding:14px 0;border-top:1px solid var(--line)}.row b{display:block}.row span{color:var(--grey);font-size:15px}
+.cv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}
+footer{background:var(--red);color:#fff}
+footer h2{font-size:clamp(44px,8vw,120px)}
+footer a{font-size:clamp(18px,2vw,24px);font-weight:700}
+footer p{margin:18px 0 60px;font-weight:500}
+@media(max-width:860px){.hero,.cols,.num{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px}}
+</style>
+</head>
+<body>
+<nav><a href="#"><b>Sanjay Vonk</b></a><ul><li><a href="#research">Research</a></li><li><a href="#papers">Papers</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<header class="band hero" style="padding-top:12px"><div>
+<h1><span>Sanjay</span><span>Vonk</span></h1>
+<p class="lede">Statistics for AI that knows when to answer, when to ask and when to hand over. MSc Statistical Science, University of Oxford.</p>
+<div class="btns"><a class="btn" href="#research">Research</a><a class="btn o" id="cvlink" href="#">CV</a></div>
+</div>
+<div class="stage">
+<canvas id="sim" aria-label="Animation: falling dots sorted by a threshold line you move with the cursor"></canvas>
+<div class="read"><div><b id="ra">0%</b>answered</div><div><b id="rq">0%</b>asked first</div><div class="r"><b id="re">0%</b>unsatisfactory</div></div>
+<p class="cap">Move across the panel to set the threshold. An illustration, not data.</p>
+</div>
+</header>
+
+<main>
+<section class="band" id="research"><div class="wrap">
+<div class="cols"><h2>Featured</h2><div>
+<p class="lead2">An assistant that may ask before it answers can reliably handle more than twice as many requests.</p>
+<p class="small">A controller on top of any language model chooses to answer, ask a clarifying question or hold back, and keeps the share of unsatisfactory answers below a target with a finite-sample guarantee. Independent research, 2026. Manuscript in preparation; details on request.</p>
+</div></div>
+<div class="num"><b>30→<i>66</i>%</b><p>of requests answered at a 90% reliability target, without and with up to two clarifying questions.</p></div>
+<div class="num"><b>80→<i>92</i>%</b><p>of users satisfied after clarification.</p></div>
+<div class="num"><b><i>1,000</i></b><p>held-out conversations; the guarantee held in every replay. Users are simulated with private goals and judged by a model that sees them.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap cols"><h2>Research</h2><div id="projects"></div></div></section>
+<section class="band" id="papers"><div class="wrap cols"><h2>Papers</h2><div id="papers-list"></div></div></section>
+<section class="band" id="cv"><div class="wrap cols"><h2>Experience</h2><div class="cv2" id="cv-list"></div></div></section>
+</main>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Write to me</h2>
+<p><a id="mail" href="#"></a></p>
+</div></footer>
+
+<script src="content.js?v=7"></script>
+<script>
+{
+renderSite();
+document.getElementById('cvlink').href=SITE.cvUrl;
+const m=document.getElementById('mail');m.href='mailto:'+SITE.email;m.textContent=SITE.email;
+
+const cv=document.getElementById('sim'),g=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,tau=.7,mx=null,ps=[],log=[],bins=new Array(40).fill(0),errs=new Array(40).fill(0),held=0;
+const col=()=>{const s=getComputedStyle(document.body);return{ink:s.color,grey:'#9a9a9a',red:'#e4002b',bg:s.backgroundColor}};
+let C=col();
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;C=col()};
+new ResizeObserver(size).observe(cv);size();
+const pad=()=>Math.max(16,W*.04);
+const X=c=>pad()+c*(W-2*pad());
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)});
+cv.addEventListener('pointerleave',()=>mx=null);
+const beta=()=>{const u=Math.random(),v=Math.random();return Math.min(.99,Math.max(.02,.35+.55*Math.sqrt(u)*(.6+.4*v)))};
+const spawn=()=>{const c=beta();ps.push({c,x:X(c),y:96,vy:1+Math.random(),asks:0,st:'fall',t:0})};
+const decY=()=>H*.55;
+const err=(c,a)=>Math.max(0,(1-c)*(a?.22:.38));
+const step=t=>{
+ if(mx==null)tau=.62+.2*Math.sin(t/2600);else tau=Math.min(.97,Math.max(.2,(mx-pad())/(W-2*pad())));
+ if(Math.random()<.9)spawn();
+ for(const p of ps){
+  if(p.st==='fall'||p.st==='ans'){p.vy+=.12;p.y+=p.vy;p.x+=(X(p.c)-p.x)*.15}
+  if(p.st==='fall'&&p.y>=decY()){
+   if(p.c>=tau){p.st='ans';p.bad=Math.random()<err(p.c,p.asks);log.push(p.bad?2:1)}
+   else if(p.asks<2){p.st='ask';p.asks++;p.t=0;p.c0=p.c;p.c=Math.min(.99,p.c+.08+Math.random()*.3);log.push(3)}
+   else{p.st='hold';held++;log.push(0)}
+  }
+  if(p.st==='ask'){p.t+=.03;p.y=decY()-Math.sin(Math.min(1,p.t)*Math.PI)*H*.28;p.x+=(X(p.c)-p.x)*.06;if(p.t>=1){p.st='fall';p.vy=0}}
+  if(p.st==='hold'){p.x-=6;p.y+=1.5}
+  if(p.st==='ans'&&p.y>H-6){const b=Math.min(39,Math.floor(p.c*40));bins[b]++;if(p.bad)errs[b]++;p.dead=1}
+  if(p.st==='hold'&&p.x<-10)p.dead=1;
+ }
+ ps=ps.filter(p=>!p.dead);
+ if(log.length>500)log=log.slice(-500);
+ for(let i=0;i<40;i++){bins[i]*=.997;errs[i]*=.997}
+};
+const draw=()=>{
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const bw=(W-2*pad())/40,mxb=Math.max(8,...bins);
+ for(let i=0;i<40;i++){const h=bins[i]/mxb*H*.28,e=errs[i]/mxb*H*.28,x=pad()+i*bw;
+  g.fillStyle=C.ink;g.fillRect(x+1,H-h,bw-2,h-e);g.fillStyle=C.red;g.fillRect(x+1,H-e,bw-2,e)}
+ g.strokeStyle=C.grey;g.lineWidth=1;g.setLineDash([2,4]);g.beginPath();g.moveTo(0,decY());g.lineTo(W,decY());g.stroke();g.setLineDash([]);
+ const tx=X(tau);g.fillStyle=C.red;g.fillRect(tx-1.5,90,3,H-90);
+ g.font='700 13px Archivo,sans-serif';g.fillText('threshold',Math.min(tx+8,W-70),106);
+ g.fillStyle=C.grey;g.fillText('confidence →',pad(),H*.55-10);
+ for(const p of ps){
+  g.beginPath();g.arc(p.x,p.y,4,0,7);
+  if(p.st==='ask'){g.strokeStyle=C.ink;g.lineWidth=1.6;g.stroke()}
+  else if(p.st==='hold'){g.fillStyle=C.grey;g.fill()}
+  else{g.fillStyle=p.st==='ans'&&p.bad?C.red:C.ink;g.fill()}
+ }
+ const n=log.length||1,a=log.filter(v=>v===1||v===2).length,e=log.filter(v=>v===2).length,q=log.filter(v=>v===3).length;
+ document.getElementById('ra').textContent=Math.round(100*a/n)+'%';
+ document.getElementById('rq').textContent=Math.round(100*q/n)+'%';
+ document.getElementById('re').textContent=(a?Math.round(1000*e/a)/10:0)+'%';
+};
+if(still){for(let i=0;i<600;i++)step(i*16);draw()}
+else{let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ const loop=t=>{if(vis){step(t);draw()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
