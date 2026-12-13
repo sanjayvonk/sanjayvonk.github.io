@@ -50,11 +50,23 @@
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+<style>
+  /* Drone airspace behind the title: move the cursor to walk among the drones. */
+  section.hero.air { position: relative; overflow: hidden; min-height: min(78vh, 720px); display: flex; flex-direction: column; justify-content: center; cursor: crosshair; }
+  section.hero.air > .hero-body { position: relative; z-index: 2; width: 100%; flex-grow: 0; pointer-events: none; }
+  section.hero.air a { pointer-events: auto; }
+  #air { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  section.hero.air::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 46% 42% at 50% 50%, rgba(255,255,255,.94) 0%, rgba(255,255,255,.75) 55%, rgba(255,255,255,0) 100%), linear-gradient(180deg, rgba(255,255,255,0) 72%, #fff 100%); }
+  .air-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; white-space: nowrap; margin: 0; font-size: .85rem; color: #888; pointer-events: none; }
+</style>
 </head>
 
 <body>
 
-<section class="hero">
+<section class="hero air">
+  <canvas id="air" aria-hidden="true"></canvas>
+  <p class="air-hint">Move your cursor: you are a pedestrian, and the drones keep their distance.</p>
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
@@ -361,5 +373,74 @@
     })();
   </script>
 
+<script>
+// Drone airspace in the header: drones fly to waypoints and keep clear of pedestrians and of the cursor.
+(function () {
+  const cv = document.getElementById('air'); if (!cv) return;
+  const g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const INK = '#1a1a1a', ACC = '#ff7f0e', SAFE = 46, rnd = (a, b) => a + Math.random() * (b - a);
+  let W, H, dpr, D = [], P = [], me = { x: -999, y: -999, on: false }, flash = [];
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    const nd = Math.round(Math.min(22, Math.max(8, W * H / 60000)));
+    while (D.length < nd) D.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: 0, wx: rnd(0, W), wy: rnd(0, H), a: 0, near: 0 }); D.length = nd;
+    while (P.length < Math.round(nd * 1.4)) P.push({ x: rnd(0, W), y: rnd(0, H), h: rnd(0, 7), s: rnd(.3, .7) });
+  };
+  new ResizeObserver(size).observe(cv); size();
+  const hero = cv.parentElement;
+  hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); me.x = e.clientX - r.left; me.y = e.clientY - r.top; me.on = true; });
+  hero.addEventListener('pointerleave', () => { me.on = false; });
+  const step = () => {
+    for (const p of P) { p.h += rnd(-.08, .08); p.x += Math.cos(p.h) * p.s; p.y += Math.sin(p.h) * p.s;
+      if (p.x < 0 || p.x > W) p.h = Math.PI - p.h; if (p.y < 0 || p.y > H) p.h = -p.h;
+      p.x = Math.max(0, Math.min(W, p.x)); p.y = Math.max(0, Math.min(H, p.y)); }
+    const peds = me.on ? P.concat([{ x: me.x, y: me.y, me: 1 }]) : P;
+    for (const d of D) {
+      let ax = d.wx - d.x, ay = d.wy - d.y; const dw = Math.hypot(ax, ay);
+      if (dw < 30) { d.wx = rnd(40, W - 40); d.wy = rnd(40, H - 40); }
+      ax = ax / (dw || 1) * .08; ay = ay / (dw || 1) * .08; d.near = 0;
+      for (const p of peds) { const dx = d.x - p.x, dy = d.y - p.y, r = Math.hypot(dx, dy) || 1, R = p.me ? SAFE * 2.6 : SAFE * 1.6;
+        if (r < R) { const f = (1 - r / R) * (p.me ? 1.2 : .5); ax += dx / r * f; ay += dy / r * f; }
+        if (r < SAFE * .55) { d.near = 1; if (p.me && !d.hit) { d.hit = 1; flash.push({ x: d.x, y: d.y, t: 0 }); } } else if (p.me && r > SAFE) d.hit = 0; }
+      for (const o of D) if (o !== d) { const dx = d.x - o.x, dy = d.y - o.y, r = Math.hypot(dx, dy) || 1; if (r < SAFE * 1.4) { ax += dx / r * .12; ay += dy / r * .12; } }
+      d.vx = (d.vx + ax) * .95; d.vy = (d.vy + ay) * .95; const sp = Math.hypot(d.vx, d.vy); if (sp > 2.2) { d.vx *= 2.2 / sp; d.vy *= 2.2 / sp; }
+      d.x += d.vx; d.y += d.vy; d.a += .6; (d.tr = d.tr || []).push([d.x, d.y]); if (d.tr.length > 40) d.tr.shift(); d.heat = Math.max(d.near ? 1 : 0, (d.heat || 0) * .96);
+    }
+    flash = flash.filter(f => (f.t += .03) < 1);
+  };
+  const mix = h => `rgb(${Math.round(26 + (255 - 26) * h)},${Math.round(26 + (127 - 26) * h)},${Math.round(26 + (14 - 26) * h)})`;
+  const drawDrone = d => {
+    const h = d.heat || 0, col = mix(h);
+    if (d.tr && d.tr.length > 1) { for (let i = 1; i < d.tr.length; i++) { const k = i / d.tr.length;
+      g.strokeStyle = h > .05 ? `rgba(255,127,14,${.35 * k * h})` : `rgba(26,26,26,${.10 * k})`; g.lineWidth = 1 + 2 * k;
+      g.beginPath(); g.moveTo(d.tr[i - 1][0], d.tr[i - 1][1]); g.lineTo(d.tr[i][0], d.tr[i][1]); g.stroke(); } }
+    g.fillStyle = 'rgba(0,0,0,.07)'; g.beginPath(); g.ellipse(d.x + 6, d.y + 14, 15, 6, 0, 0, 7); g.fill();
+    if (h > .05) { const gr = g.createRadialGradient(d.x, d.y, 0, d.x, d.y, SAFE); gr.addColorStop(0, `rgba(255,127,14,${.16 * h})`); gr.addColorStop(1, 'rgba(255,127,14,0)'); g.fillStyle = gr; g.beginPath(); g.arc(d.x, d.y, SAFE, 0, 7); g.fill(); }
+    g.save(); g.translate(d.x, d.y);
+    g.strokeStyle = h > .05 ? `rgba(255,127,14,${.4 + .6 * h})` : 'rgba(26,26,26,.22)'; g.lineDashOffset = -d.a * 2; g.setLineDash([4, 5]); g.lineWidth = 1; g.beginPath(); g.arc(0, 0, SAFE * .55, 0, 7); g.stroke(); g.setLineDash([]);
+    g.lineDashOffset = 0; g.rotate(Math.atan2(d.vy, d.vx)); g.strokeStyle = col; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(-9, -9); g.lineTo(9, 9); g.moveTo(-9, 9); g.lineTo(9, -9); g.stroke();
+    for (const [x, y] of [[-9, -9], [9, 9], [-9, 9], [9, -9]]) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.lineWidth = 1.3; g.stroke();
+      g.beginPath(); g.moveTo(x + Math.cos(d.a) * 4.5, y + Math.sin(d.a) * 4.5); g.lineTo(x - Math.cos(d.a) * 4.5, y - Math.sin(d.a) * 4.5); g.stroke(); }
+    g.fillStyle = col; g.fillRect(-3, -3, 6, 6); g.restore();
+    g.strokeStyle = 'rgba(26,26,26,.14)'; g.setLineDash([2, 6]); g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.wx, d.wy); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = 'rgba(26,26,26,.35)'; g.beginPath(); g.moveTo(d.wx - 4, d.wy); g.lineTo(d.wx + 4, d.wy); g.moveTo(d.wx, d.wy - 4); g.lineTo(d.wx, d.wy + 4); g.stroke();
+  };
+  const draw = () => {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(0,0,0,.045)'; g.lineWidth = 1; g.beginPath();
+    for (let x = 0; x < W; x += 40) { g.moveTo(x + .5, 0); g.lineTo(x + .5, H); } for (let y = 0; y < H; y += 40) { g.moveTo(0, y + .5); g.lineTo(W, y + .5); } g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.09)'; g.beginPath();
+    for (let x = 0; x < W; x += 200) { g.moveTo(x + .5, 0); g.lineTo(x + .5, H); } for (let y = 0; y < H; y += 200) { g.moveTo(0, y + .5); g.lineTo(W, y + .5); } g.stroke();
+    for (const p of P) { g.strokeStyle = 'rgba(26,26,26,.18)'; g.lineWidth = 1; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + Math.cos(p.h) * 14, p.y + Math.sin(p.h) * 14); g.stroke(); g.fillStyle = 'rgba(26,26,26,.6)'; g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 7); g.fill(); g.strokeStyle = 'rgba(26,26,26,.12)'; g.beginPath(); g.arc(p.x, p.y, 7, 0, 7); g.stroke(); }
+    for (const d of D) drawDrone(d);
+    for (const f of flash) { g.strokeStyle = `rgba(255,127,14,${1 - f.t})`; g.lineWidth = 2; g.beginPath(); g.arc(f.x, f.y, 10 + f.t * 50, 0, 7); g.stroke(); }
+    if (me.on) { g.fillStyle = ACC; g.beginPath(); g.arc(me.x, me.y, 7, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,127,14,.45)'; g.beginPath(); g.arc(me.x, me.y, SAFE * .55, 0, 7); g.stroke(); }
+  };
+  if (still) { for (let i = 0; i < 200; i++) step(); draw(); }
+  else { let vis = true; new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
+    const loop = () => { if (vis) { step(); draw(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
 </body>
 </html>
