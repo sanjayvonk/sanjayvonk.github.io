@@ -120,21 +120,21 @@ footer .band a{pointer-events:auto}
 <div>
 <p class="kicker">Featured research · Independent, 2026</p>
 <h2>Letting an assistant ask first more than doubles what it can answer reliably</h2>
-<p>Language-model assistants usually guess when a request is ambiguous. I built a controller that sits on top of any model and decides, request by request, whether to answer, ask a clarifying question or hold back. It keeps the share of unsatisfactory answers below a chosen target, with a finite-sample guarantee that holds however requests arrive.</p>
-<p>Tested on 1,000 held-out conversations, the guarantee held in every replay, at every reliability level.</p>
+<p>Language-model assistants usually guess when a request is ambiguous. I built a controller that sits on top of any model and decides, request by request, whether to answer, ask a clarifying question or hold back. It keeps the share of unsatisfactory answers below a chosen target, with finite-sample guarantees.</p>
+<p>Tested on 10,000 synthetic conversations: of the answers guaranteed at 90%, fewer than 10% left the user dissatisfied.</p>
 <p><a class="go" href="/selective_clarification/">Browse all 10,000 test conversations →</a></p>
-<p class="note">Users are simulated, each with a private goal, and satisfaction is judged by a model that sees that goal. Manuscript in preparation; technical details on request.</p>
+<p class="note">Users are synthetic, each with a private goal, and satisfaction is judged by a model that sees that goal. Manuscript in preparation; technical details on request.</p>
 </div>
 <div class="figs">
 <div class="fig">
-<div class="big">30% <span>to</span> <em>66%</em></div>
+<div class="big">26% <span>to</span> <em>69%</em></div>
 <p>of requests answered at a 90% reliability target, without and with up to two clarifying questions</p>
-<div class="bars"><div><span>Without</span><div class="bar"><i style="width:30%"></i></div></div><div><span>With</span><div class="bar on"><i style="width:66%"></i></div></div></div>
+<div class="bars"><div><span>Without</span><div class="bar"><i style="width:26%"></i></div></div><div><span>With</span><div class="bar on"><i style="width:69%"></i></div></div></div>
 </div>
 <div class="fig">
-<div class="big">80% <span>to</span> <em>92%</em></div>
+<div class="big">80% <span>to</span> <em>91%</em></div>
 <p>of users satisfied with the answer, before and after clarification</p>
-<div class="bars"><div><span>Before</span><div class="bar"><i style="width:80%"></i></div></div><div><span>After</span><div class="bar on"><i style="width:92%"></i></div></div></div>
+<div class="bars"><div><span>Before</span><div class="bar"><i style="width:80%"></i></div></div><div><span>After</span><div class="bar on"><i style="width:91%"></i></div></div></div>
 </div>
 </div>
 </div></section>

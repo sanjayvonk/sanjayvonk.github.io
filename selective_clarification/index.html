@@ -270,7 +270,7 @@ function specBlock(s) {
   if (!sp) return "";
   const row = (k, v) => v && (!Array.isArray(v) || v.length)
     ? `<dt>${k}</dt><dd>${Array.isArray(v) ? "<ul>" + v.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : esc(v)}</dd>` : "";
-  return `<details class="spec"><summary>What the user wants but has not said (seen by the simulated user and the judge only)</summary><dl>
+  return `<details class="spec"><summary>What the user wants but has not said (seen by the synthetic user and the judge only)</summary><dl>
     ${row("Objective", sp.objective)}${row("Requirements", sp.requirements)}${row("Preferences", sp.preferences)}
     ${row("Information", sp.information)}${row("Delegated", sp.delegated)}${row("Behaviour", sp.behaviour)}
     ${row("Persona", s.persona)}</dl></details>`;
@@ -278,7 +278,7 @@ function specBlock(s) {
 
 let aboutOpen = true;
 const ABOUT = () => `<details class="about" id="about"${aboutOpen ? " open" : ""}><summary>About these conversations</summary>
-  <p>Each conversation is with a simulated user who has a goal they have only partly stated. At each of three rounds the
+  <p>Each conversation is with a synthetic user who has a goal they have only partly stated. At each of three rounds the
   assistant drafts an answer from what it knows so far, and a confidence model gives a confidence score: how likely it
   thinks the assistant will be able to give a satisfactory answer. A separate judge, who can see the user's full goal,
   decides whether that answer would have satisfied them. Between rounds the assistant asks one clarifying question and
