@@ -46,6 +46,8 @@ nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1;text-decorati
 .kicker{font:500 15px/1.4 Archivo,sans-serif;color:var(--soft);margin:0 0 14px}
 .feat h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:22px}
 .feat p{max-width:60ch}
+.go{display:inline-block;font:700 16px/1.4 Archivo,sans-serif;color:var(--acc);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.go:hover{color:inherit}
 .note{font-size:15px;color:var(--soft);border-top:1px solid var(--rule);padding-top:14px;margin-top:24px}
 .figs{display:grid;gap:34px}
 .fig .big{font:800 clamp(44px,6vw,76px)/1 Archivo,sans-serif;font-stretch:112%;display:flex;align-items:baseline;gap:.25em;flex-wrap:wrap}
@@ -120,6 +122,7 @@ footer .band a{pointer-events:auto}
 <h2>Letting an assistant ask first more than doubles what it can answer reliably</h2>
 <p>Language-model assistants usually guess when a request is ambiguous. I built a controller that sits on top of any model and decides, request by request, whether to answer, ask a clarifying question or hold back. It keeps the share of unsatisfactory answers below a chosen target, with a finite-sample guarantee that holds however requests arrive.</p>
 <p>Tested on 1,000 held-out conversations, the guarantee held in every replay, at every reliability level.</p>
+<p><a class="go" href="/selective_clarification/">Browse all 10,000 test conversations →</a></p>
 <p class="note">Users are simulated, each with a private goal, and satisfaction is judged by a model that sees that goal. Manuscript in preparation; technical details on request.</p>
 </div>
 <div class="figs">
