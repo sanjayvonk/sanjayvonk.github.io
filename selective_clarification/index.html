@@ -38,7 +38,9 @@ button,input,select{font:inherit;color:inherit}
 .hero h1{font-size:clamp(38px,5.6vw,72px);letter-spacing:-.01em}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--on-ox2);margin:16px 0 0;max-width:46ch}
 .lede b{color:var(--on-ox);font-weight:500}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.to{font:800 clamp(32px,4vw,52px)/1 var(--sans);color:var(--on-ox2)}
+.head .figs{grid-column:1/-1;gap:18px 40px}
 .fig b{display:block;font:800 clamp(32px,4vw,52px)/1 var(--sans);font-stretch:112%}
 .fig b.hot{color:var(--acc)}
 .fig span{display:block;font:500 14px/1.35 var(--sans);color:var(--on-ox2);margin-top:8px}
@@ -153,11 +155,12 @@ button,input,select{font:inherit;color:inherit}
 .tear svg{display:block;width:100%;height:18px}
 .tear p{margin:10px 0 0;font-style:italic;color:var(--soft);font-size:16.5px}
 .after{opacity:.45;transition:opacity .2s}
-.after:hover{opacity:.9}
+/* Light up only while the pointer is over the text column, not the label column to its left. */
+.after:has(.ln>:not(.mg):hover){opacity:.9}
 /* Drafts that were never sent fade like the counterfactual part. The score and the confidence model's note
    are part of the path the conversation actually took, so they stay at full strength. */
 .draft:not(.sent)>div:last-child>:not(.unc){opacity:.45;transition:opacity .2s}
-.draft:not(.sent):hover>div:last-child>:not(.unc){opacity:.9}
+.draft:not(.sent)>div:last-child:hover>:not(.unc){opacity:.9}
 .after .draft>div:last-child>*{opacity:1}
 .foot{margin-top:40px;font-size:15px;color:var(--faint);font-style:italic;max-width:40em}
 .drop{outline:4px dashed var(--acc);outline-offset:-10px}
@@ -176,7 +179,9 @@ button,input,select{font:inherit;color:inherit}
   .mg em{margin-top:0}
   .score{font-size:22px}
   .meter{display:none}
-  .figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .figs,.head .figs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .figs .fig:nth-child(n+4){grid-column:span 2}
+  .figs .fig:nth-child(5){grid-column:3}
 }
 @media (prefers-reduced-motion:reduce){.after,.draft>div:last-child>*{transition:none}}
 </style>
@@ -188,7 +193,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="head">
       <div>
         <h1 id="title">10,000 synthetic conversations</h1>
-        <p class="lede" id="lede">For each request, the assistant can answer immediately or ask up to two clarifying questions. We give confidence a statistical meaning by targeting a dissatisfaction rate of at most 10% among answers classified as confident.</p>
+        <p class="lede" id="lede">For each request, the assistant can answer immediately or ask up to two clarifying questions. We developed a method targeting a dissatisfaction rate of at most 10% among answers we are confident in.</p>
       </div>
       <div class="figs" id="figs"></div>
     </div>
@@ -368,11 +373,14 @@ function renderHero() {
   if (!pub) { $("figs").innerHTML = ""; $("key").innerHTML = ""; drawField(); return; }
   const g = entries.filter(e => e.g === 1), gbad = g.filter(e => !e.sat[e.stop]).length;
   const first = entries.filter(e => !e.sat[0]).length;
+  const before = g.filter(e => e.stop === 0).length;
   $("figs").innerHTML = [
-    [Math.round(100 * g.length / n) + "%", "Confident answers", `${num(g.length)} of ${num(n)} conversations`, "hot"],
+    [Math.round(100 * before / n) + "%", "of answers we are confident in before asking clarifying questions", `${num(before)} of ${num(n)} conversations`, ""],
+    [Math.round(100 * g.length / n) + "%", "of final answers we are confident in", `${num(g.length)} of ${num(n)} conversations`, "hot"],
     [pct(gbad, g.length), "Dissatisfaction among confident answers", "Target ≤ 10%", ""],
-    [pct(first, n), "Dissatisfaction without intervention", "Answering every request immediately", ""],
-  ].map(([v, l, sub, c]) => `<div class="fig"><b class="${c}">${v}</b><span>${l}</span><small>${sub}</small></div>`).join("");
+    [pct(first, n), "Dissatisfaction on raw model answers", "Answering every request immediately", ""],
+  ].map(([v, l, sub, c], i) => (i === 1 ? `<div class="to" aria-hidden="true">→</div>` : "") +
+    `<div class="fig"><b class="${c}">${v}</b><span>${l}</span><small>${sub}</small></div>`).join("");
   $("key").innerHTML = CATS.map(c => `<button data-k="${c.k}"><i style="background:${c.col}"></i><b>${num(entries.filter(c.f).length)}</b><span>${c.label}</span></button>`).join("");
   drawField();
 }
