@@ -42,6 +42,7 @@ button,input,select{font:inherit;color:inherit}
 .fig b{display:block;font:800 clamp(32px,4vw,52px)/1 var(--sans);font-stretch:112%}
 .fig b.hot{color:var(--acc)}
 .fig span{display:block;font:500 14px/1.35 var(--sans);color:var(--on-ox2);margin-top:8px}
+.fig small{display:block;font:400 13px/1.35 var(--sans);color:var(--on-ox2);opacity:.7;margin-top:3px}
 .modes{display:flex;justify-content:flex-end;gap:18px;margin:0 0 10px}
 .modes button{all:unset;cursor:pointer;font:500 14px/1 var(--sans);color:var(--on-ox2);padding:6px 0;border-bottom:2px solid transparent}
 .modes button:hover{color:var(--on-ox)}
@@ -187,7 +188,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="head">
       <div>
         <h1 id="title">10,000 synthetic conversations</h1>
-        <p class="lede" id="lede">Every request was answered three ways: <b>straight away</b>, <b>after one clarifying question</b> and <b>after two</b>. Each square below is one conversation, in order of conversation ID; switch to outcome to group them by where each ended. Click one to read it.</p>
+        <p class="lede" id="lede">For each request, the assistant can answer immediately or ask up to two clarifying questions. We give confidence a statistical meaning by targeting a dissatisfaction rate of at most 10% among answers classified as confident.</p>
       </div>
       <div class="figs" id="figs"></div>
     </div>
@@ -368,10 +369,10 @@ function renderHero() {
   const g = entries.filter(e => e.g === 1), gbad = g.filter(e => !e.sat[e.stop]).length;
   const first = entries.filter(e => !e.sat[0]).length;
   $("figs").innerHTML = [
-    [Math.round(100 * g.length / n) + "%", "answered with a 90% guarantee", "hot"],
-    [pct(gbad, g.length), "of guaranteed answers judged not satisfied", ""],
-    [pct(first, n), "of standard first responses judged not satisfied", ""],
-  ].map(([v, l, c]) => `<div class="fig"><b class="${c}">${v}</b><span>${l}</span></div>`).join("");
+    [Math.round(100 * g.length / n) + "%", "Confident answers", `${num(g.length)} of ${num(n)} conversations`, "hot"],
+    [pct(gbad, g.length), "Dissatisfaction among confident answers", "Target ≤ 10%", ""],
+    [pct(first, n), "Dissatisfaction without intervention", "Answering every request immediately", ""],
+  ].map(([v, l, sub, c]) => `<div class="fig"><b class="${c}">${v}</b><span>${l}</span><small>${sub}</small></div>`).join("");
   $("key").innerHTML = CATS.map(c => `<button data-k="${c.k}"><i style="background:${c.col}"></i><b>${num(entries.filter(c.f).length)}</b><span>${c.label}</span></button>`).join("");
   drawField();
 }
@@ -527,7 +528,7 @@ function draftTurn(r, i, s, t, sent, ended) {
     <div>${r.uncertainty ? `<p class="unc"><i>The confidence model:</i> ${esc(r.uncertainty)}</p>` : ""}
       <p class="cap">${cap}</p>
       <div class="tx md clip">${md(r.answer)}</div><button class="more" hidden>Show the whole answer</button>
-      <p class="judge"><i class="${r.satisfied ? "" : "no"}">The judge: ${r.satisfied ? "satisfied." : "not satisfied."}</i> ${esc(r.eval_explanation)}</p></div></div>`;
+      <p class="judge"><i class="${r.satisfied ? "" : "no"}">The judge: ${r.satisfied ? "satisfactory." : "unsatisfactory."}</i> ${esc(r.eval_explanation)}</p></div></div>`;
 }
 
 let renderToken = 0;
