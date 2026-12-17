@@ -2,144 +2,286 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Clarification conversations</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarification conversations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;112,700;112,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink: #15191d; --muted: #5d6873; --line: #e3e6e9; --soft: #f5f6f7;
-  --good: #1f7a4d; --good-bg: #e8f4ed; --bad: #b3362b; --bad-bg: #fbecea;
-  --accent: #2b5fd9; --accent-bg: #eaf0fc;
+:root{color-scheme:light dark;
+--ox:#0b2a4f;--ox2:#082040;--on-ox:#f2f5f9;--on-ox2:#a9bbd1;
+--bg:light-dark(#ffffff,#0c1522);--bg2:light-dark(#f5f6f8,#101b2b);
+--ink:light-dark(#121821,#e9eef4);--soft:light-dark(#5b6573,#9eabba);--faint:light-dark(#8a939e,#6f7d8e);
+--rule:light-dark(#e3e7ec,#223349);
+--acc:#ff5b3a;--acc-ink:light-dark(#cf3a1a,#ff7a5c);
+--sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:Newsreader,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{font-family:var(--sans);font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* Hero */
+.hero{background:var(--ox);color:var(--on-ox);padding-block:22px clamp(28px,4vw,52px)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 15px/1.3 var(--sans);color:var(--on-ox2)}
+.top a{text-decoration:none;color:var(--on-ox);font-weight:700;font-stretch:112%}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin:clamp(28px,5vw,64px) 0 clamp(20px,3vw,32px)}
+.hero h1{font-size:clamp(38px,5.6vw,72px);letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--on-ox2);margin:16px 0 0;max-width:46ch}
+.lede b{color:var(--on-ox);font-weight:500}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fig b{display:block;font:800 clamp(32px,4vw,52px)/1 var(--sans);font-stretch:112%}
+.fig b.hot{color:var(--acc)}
+.fig span{display:block;font:500 14px/1.35 var(--sans);color:var(--on-ox2);margin-top:8px}
+.modes{display:flex;justify-content:flex-end;gap:18px;margin:0 0 10px}
+.modes button{all:unset;cursor:pointer;font:500 14px/1 var(--sans);color:var(--on-ox2);padding:6px 0;border-bottom:2px solid transparent}
+.modes button:hover{color:var(--on-ox)}
+.modes button[aria-pressed=true]{color:var(--on-ox);border-bottom-color:var(--acc)}
+.modes button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fieldbox{position:relative}
+#field{display:block;width:100%;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;background:var(--on-ox);color:var(--ox);font:600 13px/1.35 var(--sans);padding:7px 10px;max-width:360px;width:max-content;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 12px))}
+#tip i{display:block;font:400 14px/1.35 var(--serif);font-style:italic;margin-top:2px}
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;margin-top:16px}
+.key button{all:unset;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px 10px;align-items:start;padding:6px 0;border-top:2px solid transparent}
+.key button:hover,.key button.on{border-top-color:var(--on-ox)}
+.key button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.key i{width:14px;height:14px;margin-top:4px}
+.key b{font:800 22px/1.1 var(--sans);font-stretch:112%}
+.key span{grid-column:2;font:500 14px/1.3 var(--sans);color:var(--on-ox2)}
+.private{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font:500 14px/1 var(--sans);color:var(--on-ox2);margin-top:14px}
+.private label{display:flex;gap:8px;align-items:center}
+
+/* Intro */
+.intro{padding-block:clamp(36px,5vw,72px)}
+.intro p{margin:0 auto;max-width:760px;font-size:clamp(19px,1.8vw,22px);line-height:1.55}
+.intro p+p{margin-top:.8em;color:var(--soft);font-size:17px}
+
+/* Reader */
+.reader{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);height:100vh;height:100dvh;border-top:1px solid var(--ink)}
+#side{display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--rule);min-height:0}
+.tools{padding:18px 20px 14px;display:grid;gap:10px;border-bottom:1px solid var(--rule)}
+#q{width:100%;font:400 17px/1.3 var(--serif);padding:8px 0;border:0;border-bottom:1px solid var(--ink);background:none;border-radius:0}
+#q::placeholder{color:var(--faint);font-style:italic}
+#q:focus{outline:none;border-bottom-width:2px;padding-bottom:7px}
+.sel{display:grid;gap:2px}
+.sel select{appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid var(--rule);background:none;padding:8px 18px 8px 0;font:500 14px/1.2 var(--sans);color:var(--soft);border-radius:0;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 7px) 55%,calc(100% - 2px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+#count{font:500 13px/1 var(--sans);color:var(--faint);margin:4px 0 0}
+#list{overflow-y:auto;min-height:0}
+.item{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 12px;width:100%;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.item:hover .m{color:var(--ink)}
+.item:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.item .n{font:600 14px/1.4 var(--sans);font-variant-numeric:tabular-nums;color:var(--soft)}
+.item .m{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px;line-height:1.4;color:var(--soft)}
+.item .dots{grid-column:1;margin-top:6px}
+.item.on{background:var(--bg2)}
+.item.on .n{color:var(--acc-ink)}
+.item.on .m{color:var(--ink)}
+.dots{display:flex;gap:3px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.dot.b{background:var(--acc)}
+.dot.dim{opacity:.2}
+.more{padding:18px 20px}
+.more button{all:unset;cursor:pointer;font:500 14px/1 var(--sans);color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+#detail{overflow-y:auto;min-height:0}
+#view{max-width:860px;margin:0 auto;padding:clamp(28px,4vw,56px) clamp(16px,4vw,56px) 120px}
+.empty{color:var(--soft);font-style:italic;padding:48px 0}
+.empty code{font:14px/1.4 ui-monospace,monospace;background:var(--bg2);padding:1px 5px;font-style:normal}
+
+/* Conversation as an edited transcript */
+.ln{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 28px}
+.mg{font:500 14px/1.45 var(--sans);color:var(--soft);padding-top:4px}
+.mg em{display:block;font:italic 400 14px/1.4 var(--serif);color:var(--faint);margin-top:4px}
+.ch h2{font-size:clamp(30px,3.6vw,44px)}
+.ch .topic{font-style:italic;color:var(--soft);margin:6px 0 0}
+.ch .verdict{margin:18px 0 0;font-size:20px;line-height:1.5;max-width:34em}
+.goal{margin:14px 0 0}
+.goal summary{cursor:pointer;list-style:none;display:inline;font:500 15px/1.4 var(--sans);color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+.goal summary::-webkit-details-marker{display:none}
+.goal summary:hover{color:var(--ink)}
+.goal dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 28px;margin:20px 0 0;padding:18px 0 4px;border-top:1px solid var(--rule);font-size:16.5px;line-height:1.5}
+.goal dt{font:500 14px/1.5 var(--sans);color:var(--soft)}
+.goal dd{margin:0}.goal ul{margin:0;padding-left:1.1em}.goal li+li{margin-top:4px}
+.script{margin-top:40px;border-top:1px solid var(--ink)}
+.turn{padding:22px 0;border-bottom:1px solid var(--rule)}
+.turn .tx{white-space:pre-wrap}
+.draft .tx{font-size:16.5px;line-height:1.6;color:var(--soft);border-left:1px solid var(--rule);padding-left:20px}
+.draft .cap{font-style:italic;color:var(--ink);font-size:15.5px;margin:0 0 8px;padding-left:21px}
+.draft.sent .tx{color:var(--ink);border-left:3px solid var(--acc);padding-left:18px}
+.draft.sent .cap{color:var(--acc-ink);font-style:normal;font:600 14px/1.4 var(--sans);padding-left:21px}
+.score{font:800 30px/1 var(--sans);font-stretch:112%;color:var(--ink);display:block;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:2px;background:var(--rule);margin:10px 0 6px;max-width:120px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.meter s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--acc)}
+.turn .md{white-space:normal}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.md p,.md ul,.md ol,.md pre,.md table,.md blockquote{margin:0 0 .8em}
+.md ul,.md ol{padding-left:1.3em}.md li{margin:.15em 0}.md li>p{margin:0}
+.md h1,.md h2,.md h3,.md h4{font:600 1em/1.4 var(--sans);font-stretch:100%;margin:1.1em 0 .4em;color:inherit}
+.md strong{font-weight:600}
+.md code{font:.86em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint,rgba(127,127,127,.12));padding:.1em .3em;border-radius:3px}
+.md pre{background:var(--tint,rgba(127,127,127,.12));padding:10px 12px;border-radius:4px;overflow-x:auto}
+.md pre code{background:none;padding:0;font-size:13.5px}
+.md table{border-collapse:collapse;font-size:.92em;display:block;overflow-x:auto}
+.md th,.md td{border-bottom:1px solid var(--rule);padding:4px 12px 4px 0;text-align:left;vertical-align:top}
+.md th{font:600 .9em/1.4 var(--sans)}
+.md blockquote{border-left:2px solid var(--rule);margin-left:0;padding-left:12px}
+.md hr{border:0;border-top:1px solid var(--rule);margin:1em 0}
+.md .katex{font-size:1.05em}.md .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+.clip{overflow:hidden}
+.clip.folded{cursor:pointer}
+.clip.folded{-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
+.more{all:unset;cursor:pointer;margin:8px 0 0 21px;font:600 13px/1.4 var(--sans);color:var(--acc-ink);border-bottom:1px solid currentColor}
+.more:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.judge{margin:14px 0 0;padding-left:21px;font-size:16px;line-height:1.55;color:var(--soft)}
+.judge i{font-style:italic;color:var(--ink)}
+.judge i.no{color:var(--acc-ink)}
+.unc{margin:0 0 10px;padding-left:21px;font-size:15.5px;line-height:1.5;color:var(--soft)}
+.unc i{font-style:italic}
+.tear{color:var(--faint);margin:6px 0 0;padding-top:18px}
+.tear svg{display:block;width:100%;height:18px}
+.tear p{margin:10px 0 0;font-style:italic;color:var(--soft);font-size:16.5px}
+.after{opacity:.45;transition:opacity .2s}
+.after:hover{opacity:.9}
+/* Drafts that were never sent fade like the counterfactual part. The score and the confidence model's note
+   are part of the path the conversation actually took, so they stay at full strength. */
+.draft:not(.sent)>div:last-child>:not(.unc){opacity:.45;transition:opacity .2s}
+.draft:not(.sent):hover>div:last-child>:not(.unc){opacity:.9}
+.after .draft>div:last-child>*{opacity:1}
+.foot{margin-top:40px;font-size:15px;color:var(--faint);font-style:italic;max-width:40em}
+.drop{outline:4px dashed var(--acc);outline-offset:-10px}
+
+@media (max-width:900px){
+  .head{grid-template-columns:minmax(0,1fr)}
+  .key{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reader{grid-template-columns:minmax(0,1fr);height:auto}
+  #side{border-right:0}
+  #list{max-height:46vh;border-bottom:1px solid var(--ink)}
+  #detail{overflow:visible}
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
-body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
-header { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-header h1 { font-size: 15px; margin: 0; font-weight: 650; }
-header .byline { color: var(--muted); font-size: 13px; }
-header label { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
-header .stats { margin-left: auto; color: var(--muted); font-size: 13px; }
-select, input[type=search] { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; }
-input[type=range] { width: 140px; }
-[hidden] { display: none !important; }
-main { display: grid; grid-template-columns: 340px 1fr; min-height: 0; }
-#side { border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-height: 0; }
-#filters { padding: 10px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip { font-size: 12px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 2px 9px; cursor: pointer; color: var(--muted); }
-.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-.chip span { opacity: .7; margin-left: 3px; }
-#list { overflow-y: auto; }
-.item { padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
-.item:hover { background: var(--soft); }
-.item.sel { background: var(--accent-bg); }
-.item .top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-.item .msg { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
-.dots { display: inline-flex; gap: 3px; align-items: center; }
-.dot { width: 9px; height: 9px; border-radius: 50%; }
-.dot.g { background: var(--good); } .dot.b { background: var(--bad); }
-.more { padding: 10px 12px; color: var(--muted); font-size: 12px; }
-#detail { overflow-y: auto; padding: 20px 28px 60px; }
-#detail .wrap { max-width: 780px; margin: 0 auto; }
-.empty { color: var(--muted); max-width: 520px; margin: 60px auto; }
-.empty code { background: var(--soft); padding: 1px 4px; border-radius: 3px; }
-.about { font-size: 13.5px; color: #39424b; background: var(--soft); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; }
-.about summary { cursor: pointer; font-weight: 600; color: var(--ink); }
-.about p { margin: 8px 0 0; }
-.legend { display: inline-flex; gap: 4px; align-items: center; }
-.meta { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
-h2 { font-size: 17px; margin: 0 0 6px; }
-details.spec { background: var(--soft); border-radius: 8px; padding: 8px 12px; margin: 12px 0 18px; font-size: 13px; }
-details.spec summary { cursor: pointer; font-weight: 600; }
-details.spec dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 8px 0 2px; }
-details.spec dt { color: var(--muted); }
-details.spec dd { margin: 0; }
-details.spec ul { margin: 0; padding-left: 16px; }
-.bubble { padding: 9px 13px; border-radius: 12px; margin: 10px 0; max-width: 85%; white-space: pre-wrap; }
-.user { background: var(--soft); margin-left: auto; border-bottom-right-radius: 3px; }
-.asst { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 3px; }
-.who { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
-.who em { text-transform: none; letter-spacing: 0; font-style: normal; }
-.branch { border: 1px dashed #c9ced3; border-radius: 10px; padding: 10px 14px; margin: 14px 0; background: #fcfcfd; }
-.branch.delivered { border: 2px solid var(--accent); background: #fff; }
-.branch .bh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
-.tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; }
-.tag.g { background: var(--good-bg); color: var(--good); }
-.tag.b { background: var(--bad-bg); color: var(--bad); }
-.tag.d { background: var(--accent); color: #fff; }
-.conf { display: inline-flex; align-items: center; gap: 6px; }
-.bar { width: 70px; height: 6px; background: var(--line); border-radius: 3px; position: relative; overflow: hidden; }
-.bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
-.bar b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--accent); }
-.unc { font-size: 12.5px; color: var(--muted); margin: 6px 0; font-style: italic; }
-.answer { margin: 8px 0; white-space: pre-wrap; }
-.judge { font-size: 12.5px; border-left: 3px solid var(--line); padding: 2px 10px; color: #39424b; }
-.judge.g { border-color: var(--good); } .judge.b { border-color: var(--bad); }
-.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
-.endnote { color: var(--muted); font-size: 13px; text-align: center; margin: 18px 0; }
-.tag.n { background: #eef0f2; color: var(--muted); }
-.dot.cfd { opacity: .25; }
-.tear { position: relative; height: 16px; margin: 26px -6px 6px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpolyline points='0,11 8,4 16,11' fill='none' stroke='%239aa3ab' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center; }
-.tear span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 0 10px;
-  font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
-.ends { text-align: center; font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-.cf { opacity: .5; transition: opacity .15s; }
-.cf:hover { opacity: .9; }
-.drop { outline: 3px dashed var(--accent); outline-offset: -8px; }
-@media (max-width: 760px) {
-  main { grid-template-columns: 1fr; grid-template-rows: 40vh 1fr; }
-  #side { border-right: 0; border-bottom: 1px solid var(--line); }
-  #detail { padding: 14px 14px 40px; }
-  .bubble { max-width: 95%; }
+@media (max-width:640px){
+  .ln,.goal dl{grid-template-columns:minmax(0,1fr);gap:6px}
+  .mg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-top:0}
+  .mg em{margin-top:0}
+  .score{font-size:22px}
+  .meter{display:none}
+  .figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+@media (prefers-reduced-motion:reduce){.after,.draft>div:last-child>*{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title">Clarification conversations</h1>
-  <span class="byline" id="byline" hidden>Sanjay Vonk · Department of Statistics, University of Oxford</span>
-  <label class="private" hidden>Load <input id="files" type="file" accept=".jsonl" multiple></label>
-  <label class="private" id="phaseWrap" hidden>Phase <select id="phase"></select></label>
-  <label class="private" hidden title="Illustration only: deliver the first round whose confidence score reaches this value. The experiment's controller adapts its thresholds online.">
-    Fixed threshold <input id="tau" type="range" min="0" max="1" step="0.01" value="0.80"> <span id="tauv">0.80</span>
-  </label>
-  <span class="stats" id="stats"></span>
+<header class="hero band">
+  <div class="wrap">
+    <div class="top"><a href="/">Sanjay Vonk</a><span>Department of Statistics, University of Oxford</span></div>
+    <div class="head">
+      <div>
+        <h1 id="title">10,000 synthetic conversations</h1>
+        <p class="lede" id="lede">Every request was answered three ways: <b>straight away</b>, <b>after one clarifying question</b> and <b>after two</b>. Each square below is one conversation, in order of conversation ID; switch to outcome to group them by where each ended. Click one to read it.</p>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <div class="modes" id="modes" role="group" aria-label="Arrange the squares"><button data-m="number" aria-pressed="true">By conversation ID</button><button data-m="outcome" aria-pressed="false">By outcome</button></div>
+    <div class="fieldbox"><canvas id="field" aria-label="One square per conversation, grouped by where it ended"></canvas><div id="tip" hidden></div></div>
+    <div class="key" id="key"></div>
+    <div class="private" hidden>
+      <label>Load <input id="files" type="file" accept=".jsonl" multiple></label>
+      <label id="phaseWrap">Phase <select id="phase"></select></label>
+      <label title="Illustration only: deliver the first round whose confidence score reaches this value.">Fixed threshold <input id="tau" type="range" min="0" max="1" step="0.01" value="0.80"> <span id="tauv">0.80</span></label>
+      <span id="stats"></span>
+    </div>
+  </div>
 </header>
-<main>
-  <section id="side">
-    <div id="filters">
-      <input id="q" type="search" placeholder="Search…">
-      <div class="chips" id="chips"></div>
-      <label style="font-size:12px;color:var(--muted)">Domain <select id="domain"><option value="">all</option></select></label>
+
+<section class="intro band" id="intro">
+  <p>Each user knows more than they write. Before every reply a confidence model scores how likely the assistant is to satisfy them, and the conversation stops at the first answer whose score clears that user's threshold, after at most two questions.</p>
+  <p>A separate judge, who can read the user's whole goal, marks every draft, including the ones nobody would have seen. Those sit below a torn line.</p>
+</section>
+
+<main class="reader" id="reader">
+  <aside id="side">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search conversations" aria-label="Search conversations">
+      <div class="sel">
+        <select id="show" aria-label="Show"></select>
+        <select id="domain" aria-label="Domain"><option value="">All domains</option></select>
+      </div>
+      <p id="count"></p>
     </div>
     <div id="list"></div>
-  </section>
-  <section id="detail"><div class="wrap" id="view"></div></section>
+  </aside>
+  <section id="detail"><article id="view"></article></section>
 </main>
+
 <script>
+{
 // Three ways in:
 //  1. Published: conversations/index.json next to this page (built by export_viewer.py). Public mode, no controller details.
 //  3. Opened as a file: pick or drop trajectories.jsonl (and optionally scenarios.jsonl).
 const PHASES = [];
 const PRIVATE_HINT = "";
-let entries = [], filtered = [], selId = null, shown = 300, filter = "all", isPublic = false;
+let entries = [], filtered = [], selId = null, shown = 200, filter = "all", isPublic = false;
 const shardCache = {};
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mdPlain = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#{1,4} (.+)$/gm, "<b>$1</b>");
+// Answers are Markdown with LaTeX. Math is cut out first (never inside code), rendered by KaTeX and put back after
+// Markdown; raw HTML in the text is shown as text. Without the libraries, fall back to the light renderer.
+let mdReady = false;
+function md(src) {
+  if (!window.marked || !window.katex) return `<div style="white-space:pre-wrap">${mdPlain(src)}</div>`;
+  if (!mdReady) {
+    marked.use({gfm: true, breaks: false, renderer: {html: t => esc(t.raw ?? t.text ?? "")}});
+    mdReady = true;
+  }
+  const math = [];
+  const keep = (tex, display) => {
+    math.push(katex.renderToString(tex, {displayMode: display, throwOnError: false, output: "html"}));
+    return `KTXMATH${math.length - 1}END`;
+  };
+  const text = String(src ?? "").split(/(```[\s\S]*?```|`[^`\n]+`)/g).map((part, i) => i % 2 ? part : part
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(t, true))
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => keep(t, true))
+    .replace(/\\\((.+?)\\\)/g, (_, t) => keep(t, false))
+    .replace(/\$(?=\S)([^$\n]*?\S)\$(?!\d)/g, (_, t) => keep(t, false))
+    // "$ \frac{3}{4} $": spaces inside the dollars only count as math when there is a TeX command in between.
+    .replace(/\$ +([^$\n]*?\\[a-zA-Z][^$\n]*?) *\$(?!\d)/g, (_, t) => keep(t, false))).join("");
+  return marked.parse(text).replace(/KTXMATH(\d+)END/g, (_, n) => math[+n]);
+}
+// The libraries load after this script; once they arrive, draw the open conversation again with them.
+window.addEventListener("load", () => { if (entries.length) renderDetail(); });
+const pct = (a, b) => b ? (100 * a / b).toFixed(1) + "%" : "–";
+const num = n => n.toLocaleString("en-GB");
+const dom = d => String(d || "").replace("_", " and ");
+const WORD = ["one", "two", "three"];
 
-// Every entry: {id, domain, topic, opening, sat: [0/1 per round], shard?, full?}
+const CATS = [
+  {k: "c0", label: "confidently answered straight away", col: "#e9eef4", f: e => e.g === 1 && e.stop === 0},
+  {k: "c1", label: "confidently answered after one question", col: "#ffb39f", f: e => e.g === 1 && e.stop === 1},
+  {k: "c2", label: "confidently answered after two questions", col: "#ff5b3a", f: e => e.g === 1 && e.stop === 2},
+  {k: "c3", label: "not confident enough for the guarantee, even after two questions", col: "#35557f", f: e => e.g === 0},
+];
+const catOf = e => e.stop == null ? (e.sat[0] ? 0 : e.sat.some(Boolean) ? 1 : 3) : CATS.findIndex(c => c.f(e));
+
 const FILTERS = [
-  ["all", "All", () => true],
-  ["fixed", "Fixed by asking", e => !e.sat[0] && e.sat.slice(1).some(Boolean)],
-  ["broke", "Worse after asking", e => e.sat[0] && e.sat.length > 1 && !e.sat.at(-1)],
-  ["firstgood", "Good first time", e => !!e.sat[0]],
+  ["all", "All conversations", () => true],
+  ...CATS.map(c => [c.k, c.label[0].toUpperCase() + c.label.slice(1), c.f]),
+  ["fixed", "Asking fixed the answer", e => !e.sat[0] && e.sat.slice(1).some(Boolean)],
+  ["broke", "Asking made it worse", e => e.sat[0] && e.sat.length > 1 && !e.sat.at(-1)],
+  ["firstgood", "Good at the first try", e => !!e.sat[0]],
   ["neverGood", "Never good", e => e.sat.every(x => !x)],
   ["noq", "No question asked", e => e.sat.length === 1],
-  ["atonce", "Answered at once", e => e.stop === 0],
-  ["asked", "Answered after asking", e => e.stop > 0 && e.g === 1],
-  ["notg", "Not guaranteed", e => e.g === 0],
 ];
 
 function parseJsonl(text) {
@@ -148,7 +290,6 @@ function parseJsonl(text) {
   return out;
 }
 
-// Raw files -> entries with the full record attached.
 let rawTrajs = [], rawScen = {};
 function ingest(rows) {
   if (!rows.length) return;
@@ -160,22 +301,32 @@ function entriesFromRaw() {
     const s = rawScen[t.id] || {};
     const full = {id: t.id, opening: t.rounds[0].history[0].text, domain: s.domain, topic: s.topic,
       persona: s.persona, category: s.category, spec: s.spec, rounds: t.rounds};
-    return {id: t.id, domain: s.domain, topic: s.topic, opening: full.opening,
-      sat: t.rounds.map(r => +!!r.satisfied), full};
+    return {id: t.id, domain: s.domain, topic: s.topic, opening: full.opening, sat: t.rounds.map(r => +!!r.satisfied), full};
   });
 }
 
 function setEntries(list) {
   entries = list;
+  entries.forEach((e, i) => { e.i = i; e.cat = catOf(e); });
   const doms = [...new Set(entries.map(e => e.domain).filter(Boolean))].sort();
-  $("domain").innerHTML = '<option value="">all</option>' + doms.map(d => `<option>${esc(d)}</option>`).join("");
-  shown = 300; selId = null;
+  $("domain").innerHTML = '<option value="">All domains</option>' + doms.map(d => `<option value="${esc(d)}">${esc(dom(d)[0].toUpperCase() + dom(d).slice(1))}</option>`).join("");
+  renderHero();
+  shown = 200; selId = null;
   const want = new URLSearchParams(location.search).get("id");
   if (want && entries.some(e => e.id === want)) selId = want;
   const i = entries.findIndex(e => e.id === selId);
   if (i >= shown) shown = i + 1;
   refresh();
-  document.querySelector(".item.sel")?.scrollIntoView({block: "center"});
+  listTo(true);
+}
+
+// Scroll the list itself, never the page, so loading or picking a conversation doesn't move the reader's view.
+function listTo(centre) {
+  const l = $("list"), it = l.querySelector(".item.on"); if (!it) return;
+  const top = it.offsetTop - l.offsetTop, bottom = top + it.offsetHeight;
+  if (centre) l.scrollTop = top - (l.clientHeight - it.offsetHeight) / 2;
+  else if (top < l.scrollTop) l.scrollTop = top;
+  else if (bottom > l.scrollTop + l.clientHeight) l.scrollTop = bottom - l.clientHeight;
 }
 
 async function loadPhase(phase) {
@@ -186,7 +337,6 @@ async function loadPhase(phase) {
   try { ingest(await get("scenarios.jsonl")); } catch (e) {}
   setEntries(entriesFromRaw());
 }
-
 async function loadFiles(files) {
   for (const f of files) ingest(parseJsonl(await f.text()));
   setEntries(entriesFromRaw());
@@ -211,181 +361,277 @@ function haystack(e) {
   return e._h;
 }
 
+// ---------- Hero ----------
+function renderHero() {
+  const n = entries.length, pub = entries[0]?.g != null;
+  if (!pub) { $("figs").innerHTML = ""; $("key").innerHTML = ""; drawField(); return; }
+  const g = entries.filter(e => e.g === 1), gbad = g.filter(e => !e.sat[e.stop]).length;
+  const first = entries.filter(e => !e.sat[0]).length;
+  $("figs").innerHTML = [
+    [Math.round(100 * g.length / n) + "%", "answered with a 90% guarantee", "hot"],
+    [pct(gbad, g.length), "of guaranteed answers judged not satisfied", ""],
+    [pct(first, n), "of standard first responses judged not satisfied", ""],
+  ].map(([v, l, c]) => `<div class="fig"><b class="${c}">${v}</b><span>${l}</span></div>`).join("");
+  $("key").innerHTML = CATS.map(c => `<button data-k="${c.k}"><i style="background:${c.col}"></i><b>${num(entries.filter(c.f).length)}</b><span>${c.label}</span></button>`).join("");
+  drawField();
+}
+
+const field = $("field"), tip = $("tip");
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// One grid of slots, two arrangements: conversation ID order, and by outcome (four bands, each filled from the bottom up).
+let geo = {cols: 0, rows: 1, cell: 1, w: 0, h: 0, n: -1}, slots = [], mode = "number";
+const sx = s => (s % geo.cols) * geo.cell, sy = s => Math.floor(s / geo.cols) * geo.cell;
+
+function layout() {
+  const w = field.clientWidth, n = entries.length;
+  if (!w || !n) return false;
+  const cols = w >= 1000 ? 200 : w >= 600 ? 125 : 100;
+  const cell = w / cols, rows = Math.ceil(n / cols), h = Math.round(rows * cell);
+  if (w !== geo.w || h !== geo.h) {
+    const dpr = window.devicePixelRatio || 1;
+    field.width = Math.round(w * dpr); field.height = Math.round(h * dpr); field.style.height = h + "px";
+    field.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  if (cols !== geo.cols || n !== geo.n || entries[0].gs == null)
+    [...entries].sort((a, b) => a.cat - b.cat || a.i - b.i).forEach((e, p) => {
+      e.gs = (rows - 1 - p % rows) * cols + Math.floor(p / rows);
+    });
+  geo = {cols, rows, cell, w, h, n};
+  slots = new Array(rows * cols).fill(null);
+  for (const e of entries) slots[mode === "number" ? e.i : e.gs] = e;
+  return true;
+}
+function drawField() {
+  if (!layout()) return;
+  const {w, h, cell} = geo, ctx = field.getContext("2d");
+  ctx.clearRect(0, 0, w, h);
+  const on = new Set(filtered.map(e => e.i)), all = filtered.length === entries.length;
+  const gap = cell > 4 ? 1 : cell > 2.5 ? .5 : 0;
+  slots.forEach((e, s) => {
+    if (!e) return;
+    ctx.globalAlpha = all || on.has(e.i) ? 1 : .14;
+    ctx.fillStyle = CATS[Math.max(0, e.cat)].col;
+    ctx.fillRect(sx(s), sy(s), cell - gap, cell - gap);
+  });
+  ctx.globalAlpha = 1;
+  const sel = slots.findIndex(e => e?.id === selId);
+  if (sel >= 0) {
+    // A tight frame just outside the one selected square, so it cannot be read as a block of several.
+    const gap = cell > 4 ? 1 : cell > 2.5 ? .5 : 0, size = cell - gap;
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
+    ctx.strokeRect(sx(sel) - 1.25, sy(sel) - 1.25, size + 2.5, size + 2.5);
+  }
+}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#modes [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
+  drawField();
+}
+$("modes").addEventListener("click", ev => { const b = ev.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+
+const fieldRO = new ResizeObserver(() => drawField()); fieldRO.observe(field);
+function cellAt(ev) {
+  const b = field.getBoundingClientRect();
+  const c = Math.floor((ev.clientX - b.left) / geo.cell), r = Math.floor((ev.clientY - b.top) / geo.cell);
+  if (c < 0 || c >= geo.cols || r < 0 || r >= geo.rows) return null;
+  return slots[r * geo.cols + c] ?? null;
+}
+field.addEventListener("mousemove", ev => {
+  const e = cellAt(ev);
+  if (!e) { tip.hidden = true; return; }
+  const b = field.getBoundingClientRect();
+  tip.hidden = false;
+  tip.style.left = Math.min(Math.max(ev.clientX - b.left, 180), b.width - 180) + "px";
+  tip.style.top = (ev.clientY - b.top) + "px";
+  tip.innerHTML = `${esc(label(e.id))} · ${esc(CATS[Math.max(0, e.cat)].label)}<i>${esc(e.opening.slice(0, 180))}${e.opening.length > 180 ? "…" : ""}</i>`;
+});
+field.addEventListener("mouseleave", () => tip.hidden = true);
+field.addEventListener("click", ev => {
+  const e = cellAt(ev); if (!e) return;
+  if (!filtered.some(x => x.id === e.id)) { filter = "all"; $("q").value = ""; $("domain").value = ""; refresh(); }
+  const j = filtered.findIndex(x => x.id === e.id);
+  if (j >= shown) shown = j + 1;
+  select(e.id, true);
+  $("reader").scrollIntoView({behavior: still() ? "auto" : "smooth"});
+});
+
+// ---------- List ----------
 function refresh() {
-  const q = $("q").value.trim().toLowerCase(), dom = $("domain").value;
-  const base = entries.filter(e => (!dom || e.domain === dom) && (!q || haystack(e).includes(q)));
-  const counts = Object.fromEntries(FILTERS.map(([k, , f]) => [k, base.filter(f).length]));
+  const q = $("q").value.trim().toLowerCase(), d = $("domain").value;
+  const base = entries.filter(e => (!d || e.domain === d) && (!q || haystack(e).includes(q)));
   filtered = base.filter(FILTERS.find(x => x[0] === filter)[2]);
-  $("chips").innerHTML = FILTERS.filter(([k]) => k === "all" || entries.some(FILTERS.find(x => x[0] === k)[2]))
-    .map(([k, label]) => `<button class="chip${k === filter ? " on" : ""}" data-k="${k}">${label}<span>${counts[k]}</span></button>`).join("");
+  $("show").innerHTML = FILTERS.filter(([k]) => k === "all" || entries.some(FILTERS.find(x => x[0] === k)[2]))
+    .map(([k, l, f]) => `<option value="${k}"${k === filter ? " selected" : ""}>${l} (${num(base.filter(f).length)})</option>`).join("");
+  document.querySelectorAll("#key button").forEach(b => b.classList.toggle("on", b.dataset.k === filter));
+  $("count").textContent = filtered.length === entries.length ? `${num(entries.length)} conversations` : `${num(filtered.length)} of ${num(entries.length)}`;
   if (!selId || !filtered.some(e => e.id === selId)) selId = filtered[0]?.id ?? null;
-  renderList();
-  renderStats();
-  renderDetail();
+  renderList(); renderStats(); drawField(); renderDetail();
 }
 
 const tau = () => isPublic ? null : +$("tau").value;
 const delivered = (rounds, t) => t == null ? null : rounds.findIndex(r => r.confidence >= t);
 
 function renderStats() {
-  if (!entries.length) { $("stats").textContent = ""; return; }
-  const bad1 = filtered.filter(e => !e.sat[0]).length;
-  const share = filtered.length ? (100 * bad1 / filtered.length).toFixed(1) : "–";
-  if (isPublic || !entries[0].full) {
-    const g = filtered.filter(e => e.g === 1), gbad = g.filter(e => !e.sat[e.stop]).length;
-    const gtxt = entries[0].g == null || !g.length ? "" :
-      ` · guaranteed at 90%: ${g.length.toLocaleString()}, of which ${(100 * gbad / g.length).toFixed(1)}% judged not satisfied`;
-    $("stats").textContent = `${filtered.length.toLocaleString()} conversations · standard first response judged not satisfied: ${share}%${gtxt}`;
-    return;
-  }
-  const t = tau();
-  let acc = 0, bad = 0, asked = 0;
-  for (const e of filtered) {
-    const i = delivered(e.full.rounds, t);
-    if (i < 0) continue;
-    acc++; asked += i; if (!e.sat[i]) bad++;
-  }
-  $("stats").textContent = filtered.length
-    ? `${filtered.length} users · at τ=${t.toFixed(2)}: ${acc} answered, ${bad} of those judged bad (${acc ? (100 * bad / acc).toFixed(1) : "–"}%), ${asked} questions · answering everyone at once: ${share}% bad`
-    : "no matches";
+  if (isPublic || !entries[0]?.full) return;
+  const t = tau(); let acc = 0, bad = 0, asked = 0;
+  for (const e of filtered) { const i = delivered(e.full.rounds, t); if (i < 0) continue; acc++; asked += i; if (!e.sat[i]) bad++; }
+  $("stats").textContent = `${filtered.length} users · at ${t.toFixed(2)}: ${acc} answered, ${pct(bad, acc)} of those bad, ${asked} questions`;
 }
 
 const label = id => isPublic ? "#" + id : id;
-const dots = (sat, stop) => `<span class="dots">${sat.map((s, i) => `<span class="dot ${s ? "g" : "b"}${stop != null && i > stop ? " cfd" : ""}"></span>`).join("")}</span>`;
+const dots = (sat, stop) => `<span class="dots" aria-hidden="true">${sat.map((s, i) => `<span class="dot${s ? "" : " b"}${stop != null && i > stop ? " dim" : ""}"></span>`).join("")}</span>`;
 
 function renderList() {
-  const items = filtered.slice(0, shown).map(e => `<div class="item${e.id === selId ? " sel" : ""}" data-id="${e.id}">
-      <div class="top"><span>${esc(label(e.id))}${e.domain ? " · " + esc(e.domain) : ""}</span>${dots(e.sat, e.stop)}</div>
-      <div class="msg">${esc(e.opening)}</div></div>`).join("");
-  const more = filtered.length > shown ? `<div class="more"><button class="chip" id="moreBtn">Show more (${(filtered.length - shown).toLocaleString()} left)</button></div>` : "";
+  const items = filtered.slice(0, shown).map(e => `<button class="item${e.id === selId ? " on" : ""}" data-id="${esc(e.id)}">
+      <span class="n">${esc(isPublic ? e.id : label(e.id))}</span><span class="m">${esc(e.opening)}</span>${dots(e.sat, e.stop)}</button>`).join("");
+  const more = filtered.length > shown ? `<div class="more"><button id="moreBtn">Show ${num(Math.min(200, filtered.length - shown))} more</button></div>` : "";
   $("list").innerHTML = items + more;
 }
 
-function confBar(c, t) {
-  return `<span class="conf">confidence score ${c.toFixed(2)} <span class="bar"><i style="width:${c * 100}%"></i>${t == null ? "" : `<b style="left:${t * 100}%"></b>`}</span></span>`;
-}
-
-function specBlock(s) {
-  const sp = s.spec;
-  if (!sp) return "";
+// ---------- Conversation ----------
+function goal(s) {
+  const sp = s.spec; if (!sp) return "";
   const row = (k, v) => v && (!Array.isArray(v) || v.length)
     ? `<dt>${k}</dt><dd>${Array.isArray(v) ? "<ul>" + v.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : esc(v)}</dd>` : "";
-  return `<details class="spec"><summary>What the user wants but has not said (seen by the synthetic user and the judge only)</summary><dl>
-    ${row("Objective", sp.objective)}${row("Requirements", sp.requirements)}${row("Preferences", sp.preferences)}
-    ${row("Information", sp.information)}${row("Delegated", sp.delegated)}${row("Behaviour", sp.behaviour)}
-    ${row("Persona", s.persona)}</dl></details>`;
+  return `<details class="goal"><summary>What the user knows but didn't say</summary><dl>
+    ${row("Wants", sp.objective)}${row("Must have", sp.requirements)}${row("Would like", sp.preferences)}
+    ${row("Knows", sp.information)}${row("Leaves to the assistant", sp.delegated)}${row("Writes like", sp.behaviour)}</dl></details>`;
 }
 
-let aboutOpen = true;
-const ABOUT = () => `<details class="about" id="about"${aboutOpen ? " open" : ""}><summary>About these conversations</summary>
-  <p>Each conversation is with a synthetic user who has a goal they have only partly stated. At each of three rounds the
-  assistant drafts an answer from what it knows so far, and a confidence model gives a confidence score: how likely it
-  thinks the assistant will be able to give a satisfactory answer. A separate judge, who can see the user's full goal,
-  decides whether that answer would have satisfied them. Between rounds the assistant asks one clarifying question and
-  the user replies.</p>
-  <p>Every draft is shown, including the ones a user would never see, so you can compare answering straight away with
-  answering after a question. The dots in the list show each round's verdict
-  (<span class="legend"><span class="dot g"></span> satisfied, <span class="dot b"></span> not satisfied</span>).
-  Users, questions, answers, scores and verdicts are all generated by language models.</p>
-  <p>The assistant answers once its confidence score clears the threshold shown for that user, after at most two
-  questions. Answers given that way are guaranteed at 90%: at most 10% of them leave the user dissatisfied. A jagged
-  line marks where each conversation ends; everything below it is what would have happened had the assistant kept
-  asking.</p></details>`;
+function tearSVG(seed) {
+  let r = 0; for (const ch of String(seed)) r = (r * 31 + ch.charCodeAt(0)) % 233280;
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const pts = []; for (let x = 0; x <= 1000; x += 4 + rnd() * 10) pts.push(`${x.toFixed(1)},${(2 + rnd() * 14).toFixed(1)}`);
+  pts.push("1000,9");
+  return `<svg viewBox="0 0 1000 18" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="bevel"/></svg>`;
+}
+
+function verdict(s) {
+  if (s.stop == null) return "";
+  const r = s.rounds[s.stop];
+  const when = !s.guaranteed
+    ? `Not confident enough for the 90% guarantee, even after ${WORD[s.stop - 1] ?? "no"} question${s.stop === 1 ? "" : "s"}, so the last answer went out without it`
+    : s.stop === 0 ? "Confidently answered straight away, with the 90% guarantee"
+    : `Confidently answered after ${WORD[s.stop - 1]} question${s.stop > 1 ? "s" : ""}, with the 90% guarantee`;
+  return `<p class="verdict">${when}. The judge found the answer ${r.satisfied ? "satisfactory" : "unsatisfactory"}.</p>`;
+}
+
+function draftTurn(r, i, s, t, sent, ended) {
+  const below = t != null && r.confidence < t;
+  const cap = sent ? (ended ? (s.guaranteed ? "Sent, guaranteed at 90%" : "Sent, without the guarantee") : "Sent at this threshold")
+    : i === 0 ? "If it had answered straight away" : `If it had answered after ${WORD[i - 1]} question${i > 1 ? "s" : ""}`;
+  return `<div class="turn ln draft${sent ? " sent" : ""}">
+    <div class="mg"><span class="score">${r.confidence.toFixed(2)}</span>
+      ${t == null ? "" : `<div class="meter"><i style="width:${(r.confidence * 100).toFixed(1)}%"></i><s style="left:${(t * 100).toFixed(1)}%"></s></div>`}
+      <span>confidence${t == null ? "" : `, ${below ? "below" : "above"} the threshold of ${t.toFixed(2)}`}</span></div>
+    <div>${r.uncertainty ? `<p class="unc"><i>The confidence model:</i> ${esc(r.uncertainty)}</p>` : ""}
+      <p class="cap">${cap}</p>
+      <div class="tx md clip">${md(r.answer)}</div><button class="more" hidden>Show the whole answer</button>
+      <p class="judge"><i class="${r.satisfied ? "" : "no"}">The judge: ${r.satisfied ? "satisfied." : "not satisfied."}</i> ${esc(r.eval_explanation)}</p></div></div>`;
+}
 
 let renderToken = 0;
 async function renderDetail() {
   const v = $("view"), token = ++renderToken;
-  if (!entries.length) {
-    v.innerHTML = isPublic ? `<p class="empty">Loading…</p>` : PRIVATE_HINT;
-    return;
-  }
+  if (!entries.length) { v.innerHTML = isPublic ? `<p class="empty">Loading conversations…</p>` : PRIVATE_HINT; return; }
   const e = entries.find(x => x.id === selId);
-  if (!e) { v.innerHTML = `<p class="empty">No conversation matches.</p>`; return; }
+  if (!e) { v.innerHTML = `<p class="empty">Nothing matches. Try another search or filter.</p>`; return; }
   let s;
   try { s = await fullRecord(e); } catch (err) { v.innerHTML = `<p class="empty">Could not load ${esc(label(e.id))}.</p>`; return; }
   if (token !== renderToken) return;
-  const ended = s.stop != null;
-  const t = ended ? s.tau : tau(), d = ended ? s.stop : delivered(s.rounds, t);
-  let h = (isPublic ? ABOUT() : "") + `<div class="meta">${esc(isPublic ? "Conversation " + s.id : s.id)}${s.domain ? ` · ${esc(s.domain)} · ${esc(s.topic)}` : ""}</div>
-    <h2>${dots(e.sat, s.stop)} ${s.rounds.length} round${s.rounds.length > 1 ? "s" : ""}</h2>${specBlock(s)}
-    <div class="bubble user"><div class="who">User</div>${esc(s.opening)}</div>`;
+  const ended = s.stop != null, t = ended ? s.tau : tau(), d = ended ? s.stop : delivered(s.rounds, t);
+  let h = `<header class="ch"><h2>${esc(isPublic ? "Conversation " + s.id : s.id)}</h2>
+      ${s.domain ? `<p class="topic">${esc(dom(s.domain)[0].toUpperCase() + dom(s.domain).slice(1))}, ${esc(s.topic)}</p>` : ""}
+      ${verdict(s)}${goal(s)}</header>
+    <div class="script">
+    <div class="turn ln"><div class="mg">User</div><div class="tx">${esc(s.opening)}</div></div>`;
   s.rounds.forEach((r, i) => {
-    const ok = r.satisfied;
-    h += `<div class="branch${i === d ? " delivered" : ""}">
-      <div class="bh"><b>If the assistant answers now</b> ${confBar(r.confidence, t)}
-        <span class="tag ${ok ? "g" : "b"}">${ok ? "judged satisfied" : "judged not satisfied"}</span>
-        ${i !== d ? "" : !ended ? '<span class="tag d">delivered at this threshold</span>'
-          : s.guaranteed ? '<span class="tag d">given · guaranteed at 90%</span>' : '<span class="tag n">given · not guaranteed</span>'}</div>
-      ${r.uncertainty ? `<div class="unc">Confidence model: ${esc(r.uncertainty)}</div>` : ""}
-      <div class="answer">${md(r.answer)}</div>
-      <div class="judge ${ok ? "g" : "b"}">Judge: ${esc(r.eval_explanation)}</div></div>`;
-    if (ended && i === d) {
-      const why = s.guaranteed
-        ? `Confidence score ${r.confidence.toFixed(2)} clears this user's threshold of ${t.toFixed(2)}, so this answer is given.`
-        : `No round cleared this user's threshold of ${t.toFixed(2)}. This last answer is given without the 90% guarantee.`;
-      if (i < s.rounds.length - 1) h += `<div class="tear"><span>Conversation ends here</span></div>
-        <p class="ends">${why} Everything below is what would have happened had the assistant kept asking.</p><div class="cf">`;
-      else h += `<p class="ends">${why}</p>`;
+    const sent = i === d;
+    h += draftTurn(r, i, s, t, sent, ended);
+    if (ended && sent) {
+      if (i < s.rounds.length - 1) h += `<div class="tear">${tearSVG(s.id)}<p>The conversation ends here. Below is what would have happened had the assistant kept asking.</p></div><div class="after">`;
     }
     if (r.question) {
-      h += `<div class="bubble asst"><div class="who">Assistant asks${r.question_forced ? ` <em>· it judged no question was needed and was asked to ask one anyway</em>` : ""}</div>${esc(r.question)}</div>`;
-      if (r.user_reply) h += `<div class="bubble user"><div class="who">User</div>${esc(r.user_reply)}</div>`;
+      h += `<div class="turn ln"><div class="mg">Assistant</div><div class="tx">${esc(r.question)}</div></div>`;
+      if (r.user_reply) h += `<div class="turn ln"><div class="mg">User</div><div class="tx">${esc(r.user_reply)}</div></div>`;
     } else if (r.no_useful_question) {
-      h += `<p class="endnote">The assistant judged that no useful question was left. Conversation ends.</p>`;
+      h += `<div class="turn ln"><div class="mg"></div><p class="empty" style="padding:0">The assistant judged that no useful question was left.</p></div>`;
     }
   });
   if (ended && d < s.rounds.length - 1) h += `</div>`;
-  if (d != null && d < 0) h += `<p class="endnote">No round reaches ${t.toFixed(2)}: at this threshold the request would not be answered.</p>`;
-  h += `<p class="note">Answers in dashed boxes are drafts: each is written from the conversation so far and never enters later rounds. Verdicts come from a language-model judge, not real users.</p>`;
+  h += `</div>`;
+  if (d != null && d < 0) h += `<p class="foot">No round reaches ${t.toFixed(2)}: at this threshold the request would not be answered.</p>`;
+  h += `<p class="foot">Each draft is written from the conversation up to that point and never enters later rounds. Users, questions, answers, scores and verdicts are all generated by language models.</p>`;
   v.innerHTML = h;
-  $("about")?.addEventListener("toggle", ev => aboutOpen = ev.target.open);
-  v.parentElement.scrollTop = 0;
+  // Long answers start folded: a short one for drafts that were not sent, a longer one for the answer that was.
+  v.querySelectorAll(".clip").forEach(el => {
+    const max = foldAt(el);
+    if (el.scrollHeight > max + 80) { el.classList.add("folded"); el.style.maxHeight = max + "px"; el.nextElementSibling.hidden = false; }
+  });
+  $("detail").scrollTop = 0;
 }
 
-function select(id) {
-  selId = id; renderList(); renderDetail();
+const foldAt = el => el.closest(".sent") ? 690 : 360;
+$("view").addEventListener("click", ev => {
+  // Clicking folded text opens it too (unless the reader is selecting text).
+  const f = ev.target.closest(".clip.folded");
+  if (f && !String(getSelection())) { f.nextElementSibling.click(); return; }
+  const b = ev.target.closest(".more"); if (!b) return;
+  const el = b.previousElementSibling, open = el.classList.toggle("folded");
+  el.style.maxHeight = open ? foldAt(el) + "px" : "none";
+  b.textContent = open ? "Show the whole answer" : "Fold the answer";
+  if (open) el.closest(".draft").scrollIntoView({block: "nearest"});
+});
+
+function select(id, centre) {
+  selId = id; renderList(); renderDetail(); drawField();
+  listTo(centre);
   if (isPublic) { const u = new URL(location); u.searchParams.set("id", id); history.replaceState(null, "", u); }
 }
 
-// Events
-$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.k; shown = 300; refresh(); } });
+// ---------- Events ----------
+$("show").addEventListener("change", e => { filter = e.target.value; shown = 200; refresh(); });
+$("key").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = filter === b.dataset.k ? "all" : b.dataset.k; shown = 200; refresh();
+});
 $("list").addEventListener("click", e => {
-  if (e.target.id === "moreBtn") { shown += 300; renderList(); return; }
+  if (e.target.id === "moreBtn") { shown += 200; renderList(); return; }
   const it = e.target.closest(".item"); if (it) select(it.dataset.id);
 });
-let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { shown = 300; refresh(); }, 150); });
-$("domain").addEventListener("change", refresh);
+let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { shown = 200; refresh(); }, 150); });
+$("domain").addEventListener("change", () => { shown = 200; refresh(); });
 $("tau").addEventListener("input", () => { $("tauv").textContent = (+$("tau").value).toFixed(2); renderStats(); renderDetail(); });
 $("files").addEventListener("change", e => loadFiles(e.target.files));
 document.addEventListener("dragover", e => { if (isPublic) return; e.preventDefault(); document.body.classList.add("drop"); });
 document.addEventListener("dragleave", () => document.body.classList.remove("drop"));
 document.addEventListener("drop", e => { if (isPublic) return; e.preventDefault(); document.body.classList.remove("drop"); loadFiles(e.dataTransfer.files); });
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || !filtered.length) return;
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) || !filtered.length) return;
   const i = filtered.findIndex(x => x.id === selId);
   const j = e.key === "j" || e.key === "ArrowDown" ? i + 1 : e.key === "k" || e.key === "ArrowUp" ? i - 1 : null;
   if (j === null || j < 0 || j >= filtered.length) return;
   e.preventDefault();
   if (j >= shown) shown = j + 1;
   select(filtered[j].id);
-  document.querySelector(".item.sel")?.scrollIntoView({block: "nearest"});
 });
 
-// Start
+// ---------- Start ----------
 (async () => {
   const params = new URLSearchParams(location.search);
   if (location.protocol.startsWith("http")) {
     const r = await fetch("conversations/index.json").catch(() => null);
     if (r && r.ok) {
       isPublic = true;
-      document.title = $("title").textContent = "Selective clarification: 10,000 conversations";
-      $("byline").hidden = false;
-      $("q").placeholder = "Search opening messages and topics…";
+      document.title = "Selective clarification: 10,000 conversations";
       renderDetail();
       setEntries(await r.json());
       return;
     }
-    document.querySelectorAll(".private").forEach(x => x.hidden = false);
+    document.querySelector(".private").hidden = false;
+    $("intro").hidden = true;
+    $("lede").textContent = "Private view of the raw trajectories, with a fixed-threshold preview.";
+    $("title").textContent = "Clarification conversations";
     $("phase").innerHTML = PHASES.map(p => `<option>${p}</option>`).join("");
     $("phase").addEventListener("change", e => {
       const u = new URL(location); u.searchParams.set("phase", e.target.value); u.searchParams.delete("id");
@@ -395,11 +641,15 @@ document.addEventListener("keydown", e => {
     $("phase").value = p;
     loadPhase(p).catch(err => { $("view").innerHTML = `<p class="empty">Could not load data/${esc(p)}/: ${esc(err.message)}</p>`; });
   } else {
-    document.querySelectorAll(".private").forEach(x => x.hidden = false);
+    document.querySelector(".private").hidden = false;
+    $("intro").hidden = true;
     $("phaseWrap").hidden = true;
+    $("title").textContent = "Clarification conversations";
+    $("lede").textContent = "Load trajectories.jsonl and scenarios.jsonl to browse them.";
     renderDetail();
   }
 })();
+}
 </script>
 </body>
 </html>

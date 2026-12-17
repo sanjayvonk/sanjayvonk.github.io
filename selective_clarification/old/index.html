@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clarification conversations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --ink: #15191d; --muted: #5d6873; --line: #e3e6e9; --soft: #f5f6f7;
+  --good: #1f7a4d; --good-bg: #e8f4ed; --bad: #b3362b; --bad-bg: #fbecea;
+  --accent: #2b5fd9; --accent-bg: #eaf0fc;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); display: grid; grid-template-rows: auto 1fr; }
+header { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 15px; margin: 0; font-weight: 650; }
+header .byline { color: var(--muted); font-size: 13px; }
+header label { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+header .stats { margin-left: auto; color: var(--muted); font-size: 13px; }
+select, input[type=search] { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; }
+input[type=range] { width: 140px; }
+[hidden] { display: none !important; }
+main { display: grid; grid-template-columns: 340px 1fr; min-height: 0; }
+#side { border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+#filters { padding: 10px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 12px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 2px 9px; cursor: pointer; color: var(--muted); }
+.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip span { opacity: .7; margin-left: 3px; }
+#list { overflow-y: auto; }
+.item { padding: 8px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.item:hover { background: var(--soft); }
+.item.sel { background: var(--accent-bg); }
+.item .top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.item .msg { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+.dots { display: inline-flex; gap: 3px; align-items: center; }
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+.dot.g { background: var(--good); } .dot.b { background: var(--bad); }
+.more { padding: 10px 12px; color: var(--muted); font-size: 12px; }
+#detail { overflow-y: auto; padding: 20px 28px 60px; }
+#detail .wrap { max-width: 780px; margin: 0 auto; }
+.empty { color: var(--muted); max-width: 520px; margin: 60px auto; }
+.empty code { background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+.about { font-size: 13.5px; color: #39424b; background: var(--soft); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; }
+.about summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.about p { margin: 8px 0 0; }
+.legend { display: inline-flex; gap: 4px; align-items: center; }
+.meta { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+details.spec { background: var(--soft); border-radius: 8px; padding: 8px 12px; margin: 12px 0 18px; font-size: 13px; }
+details.spec summary { cursor: pointer; font-weight: 600; }
+details.spec dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 8px 0 2px; }
+details.spec dt { color: var(--muted); }
+details.spec dd { margin: 0; }
+details.spec ul { margin: 0; padding-left: 16px; }
+.bubble { padding: 9px 13px; border-radius: 12px; margin: 10px 0; max-width: 85%; white-space: pre-wrap; }
+.user { background: var(--soft); margin-left: auto; border-bottom-right-radius: 3px; }
+.asst { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 3px; }
+.who { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.who em { text-transform: none; letter-spacing: 0; font-style: normal; }
+.branch { border: 1px dashed #c9ced3; border-radius: 10px; padding: 10px 14px; margin: 14px 0; background: #fcfcfd; }
+.branch.delivered { border: 2px solid var(--accent); background: #fff; }
+.branch .bh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; }
+.tag.g { background: var(--good-bg); color: var(--good); }
+.tag.b { background: var(--bad-bg); color: var(--bad); }
+.tag.d { background: var(--accent); color: #fff; }
+.conf { display: inline-flex; align-items: center; gap: 6px; }
+.bar { width: 70px; height: 6px; background: var(--line); border-radius: 3px; position: relative; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.bar b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--accent); }
+.unc { font-size: 12.5px; color: var(--muted); margin: 6px 0; font-style: italic; }
+.answer { margin: 8px 0; white-space: pre-wrap; }
+.judge { font-size: 12.5px; border-left: 3px solid var(--line); padding: 2px 10px; color: #39424b; }
+.judge.g { border-color: var(--good); } .judge.b { border-color: var(--bad); }
+.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.endnote { color: var(--muted); font-size: 13px; text-align: center; margin: 18px 0; }
+.tag.n { background: #eef0f2; color: var(--muted); }
+.dot.cfd { opacity: .25; }
+.tear { position: relative; height: 16px; margin: 26px -6px 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpolyline points='0,11 8,4 16,11' fill='none' stroke='%239aa3ab' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center; }
+.tear span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 0 10px;
+  font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.ends { text-align: center; font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+.cf { opacity: .5; transition: opacity .15s; }
+.cf:hover { opacity: .9; }
+.drop { outline: 3px dashed var(--accent); outline-offset: -8px; }
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 40vh 1fr; }
+  #side { border-right: 0; border-bottom: 1px solid var(--line); }
+  #detail { padding: 14px 14px 40px; }
+  .bubble { max-width: 95%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Clarification conversations</h1>
+  <span class="byline" id="byline" hidden>Sanjay Vonk · Department of Statistics, University of Oxford</span>
+  <label class="private" hidden>Load <input id="files" type="file" accept=".jsonl" multiple></label>
+  <label class="private" id="phaseWrap" hidden>Phase <select id="phase"></select></label>
+  <label class="private" hidden title="Illustration only: deliver the first round whose confidence score reaches this value. The experiment's controller adapts its thresholds online.">
+    Fixed threshold <input id="tau" type="range" min="0" max="1" step="0.01" value="0.80"> <span id="tauv">0.80</span>
+  </label>
+  <span class="stats" id="stats"></span>
+</header>
+<main>
+  <section id="side">
+    <div id="filters">
+      <input id="q" type="search" placeholder="Search…">
+      <div class="chips" id="chips"></div>
+      <label style="font-size:12px;color:var(--muted)">Domain <select id="domain"><option value="">all</option></select></label>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section id="detail"><div class="wrap" id="view"></div></section>
+</main>
+<script>
+// Three ways in:
+//  1. Published: conversations/index.json next to this page (built by export_viewer.py). Public mode, no controller details.
+//  3. Opened as a file: pick or drop trajectories.jsonl (and optionally scenarios.jsonl).
+const PHASES = [];
+const PRIVATE_HINT = "";
+let entries = [], filtered = [], selId = null, shown = 300, filter = "all", isPublic = false;
+const shardCache = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+// Every entry: {id, domain, topic, opening, sat: [0/1 per round], shard?, full?}
+const FILTERS = [
+  ["all", "All", () => true],
+  ["fixed", "Fixed by asking", e => !e.sat[0] && e.sat.slice(1).some(Boolean)],
+  ["broke", "Worse after asking", e => e.sat[0] && e.sat.length > 1 && !e.sat.at(-1)],
+  ["firstgood", "Good first time", e => !!e.sat[0]],
+  ["neverGood", "Never good", e => e.sat.every(x => !x)],
+  ["noq", "No question asked", e => e.sat.length === 1],
+  ["atonce", "Answered at once", e => e.stop === 0],
+  ["asked", "Answered after asking", e => e.stop > 0 && e.g === 1],
+  ["notg", "Not guaranteed", e => e.g === 0],
+];
+
+function parseJsonl(text) {
+  const out = [];
+  for (const line of text.split("\n")) if (line.trim()) out.push(JSON.parse(line));
+  return out;
+}
+
+// Raw files -> entries with the full record attached.
+let rawTrajs = [], rawScen = {};
+function ingest(rows) {
+  if (!rows.length) return;
+  if (rows[0].rounds) rawTrajs = rows;
+  else if (rows[0].spec) { rawScen = {}; rows.forEach(r => rawScen[r.id] = r); }
+}
+function entriesFromRaw() {
+  return rawTrajs.map(t => {
+    const s = rawScen[t.id] || {};
+    const full = {id: t.id, opening: t.rounds[0].history[0].text, domain: s.domain, topic: s.topic,
+      persona: s.persona, category: s.category, spec: s.spec, rounds: t.rounds};
+    return {id: t.id, domain: s.domain, topic: s.topic, opening: full.opening,
+      sat: t.rounds.map(r => +!!r.satisfied), full};
+  });
+}
+
+function setEntries(list) {
+  entries = list;
+  const doms = [...new Set(entries.map(e => e.domain).filter(Boolean))].sort();
+  $("domain").innerHTML = '<option value="">all</option>' + doms.map(d => `<option>${esc(d)}</option>`).join("");
+  shown = 300; selId = null;
+  const want = new URLSearchParams(location.search).get("id");
+  if (want && entries.some(e => e.id === want)) selId = want;
+  const i = entries.findIndex(e => e.id === selId);
+  if (i >= shown) shown = i + 1;
+  refresh();
+  document.querySelector(".item.sel")?.scrollIntoView({block: "center"});
+}
+
+async function loadPhase(phase) {
+  $("view").innerHTML = `<p class="empty">Loading ${esc(phase)}…</p>`;
+  const get = async f => { const r = await fetch(`data/${phase}/${f}`); if (!r.ok) throw new Error(f); return parseJsonl(await r.text()); };
+  rawTrajs = []; rawScen = {};
+  ingest(await get("trajectories.jsonl"));
+  try { ingest(await get("scenarios.jsonl")); } catch (e) {}
+  setEntries(entriesFromRaw());
+}
+
+async function loadFiles(files) {
+  for (const f of files) ingest(parseJsonl(await f.text()));
+  setEntries(entriesFromRaw());
+}
+
+async function fullRecord(e) {
+  if (e.full) return e.full;
+  if (!(e.shard in shardCache)) {
+    shardCache[e.shard] = fetch(`../conversations/${String(e.shard).padStart(3, "0")}.json`).then(r => {
+      if (!r.ok) throw new Error(`shard ${e.shard}`); return r.json();
+    }).then(rows => Object.fromEntries(rows.map(x => [x.id, x])));
+  }
+  return (await shardCache[e.shard])[e.id];
+}
+
+function haystack(e) {
+  if (!e._h) {
+    const parts = [label(e.id), e.domain, e.topic, e.opening];
+    if (e.full) for (const r of e.full.rounds) parts.push(r.question, r.user_reply, r.answer, r.eval_explanation, r.uncertainty);
+    e._h = parts.join(" ").toLowerCase();
+  }
+  return e._h;
+}
+
+function refresh() {
+  const q = $("q").value.trim().toLowerCase(), dom = $("domain").value;
+  const base = entries.filter(e => (!dom || e.domain === dom) && (!q || haystack(e).includes(q)));
+  const counts = Object.fromEntries(FILTERS.map(([k, , f]) => [k, base.filter(f).length]));
+  filtered = base.filter(FILTERS.find(x => x[0] === filter)[2]);
+  $("chips").innerHTML = FILTERS.filter(([k]) => k === "all" || entries.some(FILTERS.find(x => x[0] === k)[2]))
+    .map(([k, label]) => `<button class="chip${k === filter ? " on" : ""}" data-k="${k}">${label}<span>${counts[k]}</span></button>`).join("");
+  if (!selId || !filtered.some(e => e.id === selId)) selId = filtered[0]?.id ?? null;
+  renderList();
+  renderStats();
+  renderDetail();
+}
+
+const tau = () => isPublic ? null : +$("tau").value;
+const delivered = (rounds, t) => t == null ? null : rounds.findIndex(r => r.confidence >= t);
+
+function renderStats() {
+  if (!entries.length) { $("stats").textContent = ""; return; }
+  const bad1 = filtered.filter(e => !e.sat[0]).length;
+  const share = filtered.length ? (100 * bad1 / filtered.length).toFixed(1) : "–";
+  if (isPublic || !entries[0].full) {
+    const g = filtered.filter(e => e.g === 1), gbad = g.filter(e => !e.sat[e.stop]).length;
+    const gtxt = entries[0].g == null || !g.length ? "" :
+      ` · guaranteed at 90%: ${g.length.toLocaleString()}, of which ${(100 * gbad / g.length).toFixed(1)}% judged not satisfied`;
+    $("stats").textContent = `${filtered.length.toLocaleString()} conversations · standard first response judged not satisfied: ${share}%${gtxt}`;
+    return;
+  }
+  const t = tau();
+  let acc = 0, bad = 0, asked = 0;
+  for (const e of filtered) {
+    const i = delivered(e.full.rounds, t);
+    if (i < 0) continue;
+    acc++; asked += i; if (!e.sat[i]) bad++;
+  }
+  $("stats").textContent = filtered.length
+    ? `${filtered.length} users · at τ=${t.toFixed(2)}: ${acc} answered, ${bad} of those judged bad (${acc ? (100 * bad / acc).toFixed(1) : "–"}%), ${asked} questions · answering everyone at once: ${share}% bad`
+    : "no matches";
+}
+
+const label = id => isPublic ? "#" + id : id;
+const dots = (sat, stop) => `<span class="dots">${sat.map((s, i) => `<span class="dot ${s ? "g" : "b"}${stop != null && i > stop ? " cfd" : ""}"></span>`).join("")}</span>`;
+
+function renderList() {
+  const items = filtered.slice(0, shown).map(e => `<div class="item${e.id === selId ? " sel" : ""}" data-id="${e.id}">
+      <div class="top"><span>${esc(label(e.id))}${e.domain ? " · " + esc(e.domain) : ""}</span>${dots(e.sat, e.stop)}</div>
+      <div class="msg">${esc(e.opening)}</div></div>`).join("");
+  const more = filtered.length > shown ? `<div class="more"><button class="chip" id="moreBtn">Show more (${(filtered.length - shown).toLocaleString()} left)</button></div>` : "";
+  $("list").innerHTML = items + more;
+}
+
+function confBar(c, t) {
+  return `<span class="conf">confidence score ${c.toFixed(2)} <span class="bar"><i style="width:${c * 100}%"></i>${t == null ? "" : `<b style="left:${t * 100}%"></b>`}</span></span>`;
+}
+
+function specBlock(s) {
+  const sp = s.spec;
+  if (!sp) return "";
+  const row = (k, v) => v && (!Array.isArray(v) || v.length)
+    ? `<dt>${k}</dt><dd>${Array.isArray(v) ? "<ul>" + v.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : esc(v)}</dd>` : "";
+  return `<details class="spec"><summary>What the user wants but has not said (seen by the synthetic user and the judge only)</summary><dl>
+    ${row("Objective", sp.objective)}${row("Requirements", sp.requirements)}${row("Preferences", sp.preferences)}
+    ${row("Information", sp.information)}${row("Delegated", sp.delegated)}${row("Behaviour", sp.behaviour)}
+    ${row("Persona", s.persona)}</dl></details>`;
+}
+
+let aboutOpen = true;
+const ABOUT = () => `<details class="about" id="about"${aboutOpen ? " open" : ""}><summary>About these conversations</summary>
+  <p>Each conversation is with a synthetic user who has a goal they have only partly stated. At each of three rounds the
+  assistant drafts an answer from what it knows so far, and a confidence model gives a confidence score: how likely it
+  thinks the assistant will be able to give a satisfactory answer. A separate judge, who can see the user's full goal,
+  decides whether that answer would have satisfied them. Between rounds the assistant asks one clarifying question and
+  the user replies.</p>
+  <p>Every draft is shown, including the ones a user would never see, so you can compare answering straight away with
+  answering after a question. The dots in the list show each round's verdict
+  (<span class="legend"><span class="dot g"></span> satisfied, <span class="dot b"></span> not satisfied</span>).
+  Users, questions, answers, scores and verdicts are all generated by language models.</p>
+  <p>The assistant answers once its confidence score clears the threshold shown for that user, after at most two
+  questions. Answers given that way are guaranteed at 90%: at most 10% of them leave the user dissatisfied. A jagged
+  line marks where each conversation ends; everything below it is what would have happened had the assistant kept
+  asking.</p></details>`;
+
+let renderToken = 0;
+async function renderDetail() {
+  const v = $("view"), token = ++renderToken;
+  if (!entries.length) {
+    v.innerHTML = isPublic ? `<p class="empty">Loading…</p>` : PRIVATE_HINT;
+    return;
+  }
+  const e = entries.find(x => x.id === selId);
+  if (!e) { v.innerHTML = `<p class="empty">No conversation matches.</p>`; return; }
+  let s;
+  try { s = await fullRecord(e); } catch (err) { v.innerHTML = `<p class="empty">Could not load ${esc(label(e.id))}.</p>`; return; }
+  if (token !== renderToken) return;
+  const ended = s.stop != null;
+  const t = ended ? s.tau : tau(), d = ended ? s.stop : delivered(s.rounds, t);
+  let h = (isPublic ? ABOUT() : "") + `<div class="meta">${esc(isPublic ? "Conversation " + s.id : s.id)}${s.domain ? ` · ${esc(s.domain)} · ${esc(s.topic)}` : ""}</div>
+    <h2>${dots(e.sat, s.stop)} ${s.rounds.length} round${s.rounds.length > 1 ? "s" : ""}</h2>${specBlock(s)}
+    <div class="bubble user"><div class="who">User</div>${esc(s.opening)}</div>`;
+  s.rounds.forEach((r, i) => {
+    const ok = r.satisfied;
+    h += `<div class="branch${i === d ? " delivered" : ""}">
+      <div class="bh"><b>If the assistant answers now</b> ${confBar(r.confidence, t)}
+        <span class="tag ${ok ? "g" : "b"}">${ok ? "judged satisfied" : "judged not satisfied"}</span>
+        ${i !== d ? "" : !ended ? '<span class="tag d">delivered at this threshold</span>'
+          : s.guaranteed ? '<span class="tag d">given · guaranteed at 90%</span>' : '<span class="tag n">given · not guaranteed</span>'}</div>
+      ${r.uncertainty ? `<div class="unc">Confidence model: ${esc(r.uncertainty)}</div>` : ""}
+      <div class="answer">${md(r.answer)}</div>
+      <div class="judge ${ok ? "g" : "b"}">Judge: ${esc(r.eval_explanation)}</div></div>`;
+    if (ended && i === d) {
+      const why = s.guaranteed
+        ? `Confidence score ${r.confidence.toFixed(2)} clears this user's threshold of ${t.toFixed(2)}, so this answer is given.`
+        : `No round cleared this user's threshold of ${t.toFixed(2)}. This last answer is given without the 90% guarantee.`;
+      if (i < s.rounds.length - 1) h += `<div class="tear"><span>Conversation ends here</span></div>
+        <p class="ends">${why} Everything below is what would have happened had the assistant kept asking.</p><div class="cf">`;
+      else h += `<p class="ends">${why}</p>`;
+    }
+    if (r.question) {
+      h += `<div class="bubble asst"><div class="who">Assistant asks${r.question_forced ? ` <em>· it judged no question was needed and was asked to ask one anyway</em>` : ""}</div>${esc(r.question)}</div>`;
+      if (r.user_reply) h += `<div class="bubble user"><div class="who">User</div>${esc(r.user_reply)}</div>`;
+    } else if (r.no_useful_question) {
+      h += `<p class="endnote">The assistant judged that no useful question was left. Conversation ends.</p>`;
+    }
+  });
+  if (ended && d < s.rounds.length - 1) h += `</div>`;
+  if (d != null && d < 0) h += `<p class="endnote">No round reaches ${t.toFixed(2)}: at this threshold the request would not be answered.</p>`;
+  h += `<p class="note">Answers in dashed boxes are drafts: each is written from the conversation so far and never enters later rounds. Verdicts come from a language-model judge, not real users.</p>`;
+  v.innerHTML = h;
+  $("about")?.addEventListener("toggle", ev => aboutOpen = ev.target.open);
+  v.parentElement.scrollTop = 0;
+}
+
+function select(id) {
+  selId = id; renderList(); renderDetail();
+  if (isPublic) { const u = new URL(location); u.searchParams.set("id", id); history.replaceState(null, "", u); }
+}
+
+// Events
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.k; shown = 300; refresh(); } });
+$("list").addEventListener("click", e => {
+  if (e.target.id === "moreBtn") { shown += 300; renderList(); return; }
+  const it = e.target.closest(".item"); if (it) select(it.dataset.id);
+});
+let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { shown = 300; refresh(); }, 150); });
+$("domain").addEventListener("change", refresh);
+$("tau").addEventListener("input", () => { $("tauv").textContent = (+$("tau").value).toFixed(2); renderStats(); renderDetail(); });
+$("files").addEventListener("change", e => loadFiles(e.target.files));
+document.addEventListener("dragover", e => { if (isPublic) return; e.preventDefault(); document.body.classList.add("drop"); });
+document.addEventListener("dragleave", () => document.body.classList.remove("drop"));
+document.addEventListener("drop", e => { if (isPublic) return; e.preventDefault(); document.body.classList.remove("drop"); loadFiles(e.dataTransfer.files); });
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || !filtered.length) return;
+  const i = filtered.findIndex(x => x.id === selId);
+  const j = e.key === "j" || e.key === "ArrowDown" ? i + 1 : e.key === "k" || e.key === "ArrowUp" ? i - 1 : null;
+  if (j === null || j < 0 || j >= filtered.length) return;
+  e.preventDefault();
+  if (j >= shown) shown = j + 1;
+  select(filtered[j].id);
+  document.querySelector(".item.sel")?.scrollIntoView({block: "nearest"});
+});
+
+// Start
+(async () => {
+  const params = new URLSearchParams(location.search);
+  if (location.protocol.startsWith("http")) {
+    const r = await fetch("../conversations/index.json").catch(() => null);
+    if (r && r.ok) {
+      isPublic = true;
+      document.title = $("title").textContent = "Selective clarification: 10,000 conversations";
+      $("byline").hidden = false;
+      $("q").placeholder = "Search opening messages and topics…";
+      renderDetail();
+      setEntries(await r.json());
+      return;
+    }
+    document.querySelectorAll(".private").forEach(x => x.hidden = false);
+    $("phase").innerHTML = PHASES.map(p => `<option>${p}</option>`).join("");
+    $("phase").addEventListener("change", e => {
+      const u = new URL(location); u.searchParams.set("phase", e.target.value); u.searchParams.delete("id");
+      history.replaceState(null, "", u); loadPhase(e.target.value);
+    });
+    const p = params.get("phase") || "";
+    $("phase").value = p;
+    loadPhase(p).catch(err => { $("view").innerHTML = `<p class="empty">Could not load data/${esc(p)}/: ${esc(err.message)}</p>`; });
+  } else {
+    document.querySelectorAll(".private").forEach(x => x.hidden = false);
+    $("phaseWrap").hidden = true;
+    renderDetail();
+  }
+})();
+</script>
+</body>
+</html>
